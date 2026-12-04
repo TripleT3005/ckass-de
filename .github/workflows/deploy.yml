@@ -16,8 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install dependencies
-        run: composer install --no-dev --no-interaction --no-progress --no-autoloader
       - name: Upload per SFTP
         env:
           HOST: ${{ secrets.SFTP_HOST }}
@@ -33,6 +31,4 @@ jobs:
             open -u \"$USER\",\"$PASS\" sftp://$HOST;
             mirror -R --verbose \
               --exclude-glob .git* --exclude .github/ \
-              ./public/ /www/;
-            mirror -R --delete --verbose \
-              ./vendor/phpmailer/phpmailer/src/ /PHPMailer/"
+              ./public/ /www/"
