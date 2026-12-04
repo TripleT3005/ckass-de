@@ -106,7 +106,7 @@ dialog.zoom img{display:block;max-width:96vw;max-height:96vh;width:auto;height:a
 </p>
 <h3 id="funktionen">Funktionen</h3>
 <ul>
-<li>SFTP, SCP, FTP, FTPS (explizites und implizites TLS), WebDAV und S3 (Amazon S3 und kompatible), mit SSH-Agent, Einmalcodes und anderen SSH-Anmeldefragen, Jump-Host und SOCKS5- oder HTTP-Proxy</li>
+<li>SFTP, SCP, FTP, FTPS (explizites und implizites TLS), WebDAV und S3 (Amazon S3 und kompatible), mit SSH-Agent, Einmalcodes und anderen SSH-Anmeldefragen, Jump-Host oder SSH-Relay und SOCKS5- oder HTTP-Proxy</li>
 <li>Serververwaltung mit Ordnern, Export und Import; Passwörter im Schlüsselbund des Systems oder in einer mit einem Master-Passwort verschlüsselten Datei</li>
 <li>Übertragungswarteschlange mit Fortsetzen, Parallel- und Tempolimits, Verlauf und optionaler Prüfsummenprüfung</li>
 <li>Ordner vergleichen und synchronisieren, lokal und auf Servern</li>
@@ -221,6 +221,7 @@ hoplix-cli sync -r website sftp://user@example.com/var/www --key id_ed25519 --de
 <li><strong>S3:</strong> HTTPS-Anfragen an deinen Endpunkt oder <code>s3.&lt;Region&gt;.amazonaws.com</code>, signiert mit AWS Signature Version 4; die Zugriffsschlüssel-ID wird gesendet, der geheime Zugriffsschlüssel nie.</li>
 <li><strong>Proxy:</strong> Hoplix verbindet sich nur mit dem Proxy, der deine IP-Adresse, den Zielserver und die Datenmenge sieht; die Proxy-Anmeldung ist lesbar, verschlüsselte Protokolle bleiben verschlüsselt.</li>
 <li><strong>Jump-Host:</strong> bekommt deine Anmeldung für ihn und sieht Hostnamen und Port des Ziels, kann aber weder deine Dateien noch deine Anmeldung am Ziel lesen.</li>
+<li><strong>SSH-Relay:</strong> beendet die Verschlüsselung selbst, bekommt beide Passwörter und kann die übertragenen Dateien lesen; nutze eines nur, wenn du seinem Betreiber vertraust.</li>
 <li><strong>SSH-Agent:</strong> Hoplix fragt den lokalen Agenten nur nach seinen öffentlichen Schlüsseln und einer Signatur für die Anmeldung.</li>
 <li><strong>Server-Ordner aktuell halten:</strong> liest nur den gewählten lokalen Ordner und lädt Änderungen auf den Server dieses Tabs hoch; weitere Netzwerkzugriffe gibt es dabei nicht.</li>
 <li><strong>Lokal gespeichert:</strong> Einstellungen, Server, Lesezeichen, bekannte Hosts und vertraute Zertifikate sowie, falls eingeschaltet, letzte Verbindungen, unfertige Übertragungen und der Übertragungsverlauf, alles ohne Passwörter. Passwörter werden nur mit <em>Passwort speichern</em> gespeichert, in der Windows-Anmeldeinformationsverwaltung, im Schlüsselbund des Systems unter Linux oder in der verschlüsselten <code>secrets.vault</code>. Nichts davon wird irgendwohin gesendet.</li>

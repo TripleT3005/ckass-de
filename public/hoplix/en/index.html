@@ -106,7 +106,7 @@ dialog.zoom img{display:block;max-width:96vw;max-height:96vh;width:auto;height:a
 </p>
 <h3 id="features">Features</h3>
 <ul>
-<li>SFTP, SCP, FTP, FTPS (explicit and implicit TLS), WebDAV and S3 (Amazon S3 and compatible), with SSH agent, one-time codes and other SSH sign-in questions, jump host and SOCKS5 or HTTP proxy</li>
+<li>SFTP, SCP, FTP, FTPS (explicit and implicit TLS), WebDAV and S3 (Amazon S3 and compatible), with SSH agent, one-time codes and other SSH sign-in questions, jump host or SSH relay and SOCKS5 or HTTP proxy</li>
 <li>Site manager with folders, export and import; passwords in the system keyring or a file encrypted with a master password</li>
 <li>Transfer queue with resume, parallel and speed limits, a history and optional checksum checks</li>
 <li>Compare and synchronise folders, locally and on servers</li>
@@ -221,6 +221,7 @@ hoplix-cli sync -r website sftp://user@example.com/var/www --key id_ed25519 --de
 <li><strong>S3:</strong> HTTPS requests to your endpoint or <code>s3.&lt;region&gt;.amazonaws.com</code>, signed with AWS Signature Version 4; the access key ID is sent, the secret access key never.</li>
 <li><strong>Proxy:</strong> Hoplix connects only to the proxy, which sees your IP address, the target server and the amount of data; the proxy sign-in is readable, encrypted protocols stay encrypted.</li>
 <li><strong>Jump host:</strong> gets your sign-in for it and sees the target's host name and port, but cannot read your files or your sign-in at the target.</li>
+<li><strong>SSH relay:</strong> ends the encryption itself, gets both passwords and can read the files you transfer; use one only if you trust its operator.</li>
 <li><strong>SSH agent:</strong> Hoplix asks the local agent only for its public keys and a signature for the sign-in.</li>
 <li><strong>Keeping a server folder up to date:</strong> reads only the chosen local folder and uploads changes to the server of that tab; there are no other network accesses.</li>
 <li><strong>Stored locally:</strong> settings, sites, bookmarks, known hosts and trusted certificates, and, if turned on, recent connections, unfinished transfers and the transfer history, all without passwords. Passwords are saved only with <em>Save password</em>, in the Windows Credential Manager, the Linux system keyring or the encrypted <code>secrets.vault</code>. Nothing of this is sent anywhere.</li>
