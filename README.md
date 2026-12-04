@@ -40,7 +40,7 @@ Lokal: `node --test scripts/project-pages/test/*.test.mjs`, `node scripts/projec
 
 ### Lizenzen
 
-Der Code steht unter der [MIT-Lizenz](LICENSE). Die einzige Abhängigkeit ist PHPMailer (LGPL-2.1), installiert über Composer und nur auf dem Server verwendet. [`scripts/licenses/check.mjs`](scripts/licenses/check.mjs) prüft `composer.lock` und schlägt fehl, wenn eine Abhängigkeit keine Lizenz hat oder eine, die nicht auf der Liste erlaubter Lizenzen steht, etwa AGPL oder GPL. Lokal: `node --test scripts/licenses/*.test.mjs` und `node scripts/licenses/check.mjs`.
+Der Code steht unter der [MIT-Lizenz](LICENSE). Die Website nutzt keine Fremdbibliotheken.
 
 ---
 
@@ -84,4 +84,4 @@ Locally: `node --test scripts/project-pages/test/*.test.mjs`, `node scripts/proj
 
 ### Licenses
 
-The code is licensed under the [MIT License](LICENSE). The only dependency is PHPMailer (LGPL-2.1), installed with Composer and only used on the server. [`scripts/licenses/check.mjs`](scripts/licenses/check.mjs) checks `composer.lock` and fails if a dependency has no license or one that is not on the allow list, such as AGPL or GPL. Locally: `node --test scripts/licenses/*.test.mjs` and `node scripts/licenses/check.mjs`.
+The code is licensed under the [MIT License](LICENSE). The website uses no third-party libraries.
