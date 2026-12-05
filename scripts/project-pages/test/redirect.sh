@@ -45,4 +45,14 @@ for url in "/$slug/" "/"; do
     failed=1
   fi
 done
+for url in "/$slug/assets/logo.svg" "/favicon.svg"; do
+  if ! curl -sI "$base$url" | grep -qi "^content-security-policy: default-src 'none'; style-src 'unsafe-inline'"; then
+    echo "::error::$url has no restrictive Content-Security-Policy"
+    failed=1
+  fi
+done
+if curl -sI "$base/$slug/en/" | grep -qi '^content-security-policy:'; then
+  echo "::error::HTML pages must not get the SVG Content-Security-Policy"
+  failed=1
+fi
 exit "$failed"
