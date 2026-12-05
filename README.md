@@ -36,7 +36,7 @@ Rules for the README:
 
 Pull requests opened by a workflow with the `GITHUB_TOKEN` do not start other workflows. That is why tests and the link check run inside the sync workflow before the pull request is opened. Needed once: *Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"*.
 
-`--only <slug>` builds single projects only, `--local <slug>=<folder>` reads the README from a local folder.
+`--only <slug>` builds single projects only; the home page keeps the entries of the other projects. `--local <slug>=<folder>` reads the README from a local folder.
 
 #### Search engines and link previews
 
@@ -94,7 +94,7 @@ Regeln für die README:
 
 Pull Requests, die ein Workflow mit dem `GITHUB_TOKEN` öffnet, starten keine weiteren Workflows. Darum laufen Tests und Link-Prüfung im Sync-Workflow selbst, bevor der Pull Request entsteht. Einmalig nötig: *Settings → Actions → General → „Allow GitHub Actions to create and approve pull requests“*.
 
-`--only <slug>` erzeugt nur einzelne Projekte, `--local <slug>=<ordner>` nimmt die README aus einem lokalen Ordner.
+`--only <slug>` erzeugt nur einzelne Projekte; die Startseite behält die Einträge der übrigen Projekte. `--local <slug>=<ordner>` nimmt die README aus einem lokalen Ordner.
 
 #### Suchmaschinen und Linkvorschauen
 

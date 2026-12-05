@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateProject } from "./generate.mjs";
-import { escapeAttr, escapeText } from "./html.mjs";
+import { decodeEntities, escapeAttr, escapeText } from "./html.mjs";
 import {
   GENERATED_MARK,
   homeData,
@@ -25,6 +25,7 @@ const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const PUBLIC = path.join(ROOT, "public");
 const INDEX_START = "<!-- generated:projects -->";
 const INDEX_END = "<!-- /generated:projects -->";
+const INDEX_ITEM = /<li><a href="\/([^/"]+)\/(?:([^/"]+)\/)?">(?:<img src="\/[^/"]+\/([^"]*)"[^>]*>)?(.*?)<\/a><\/li>/g;
 const HOME_TEMPLATE = path.join(ROOT, "templates", "home.html");
 const LEGAL_TEMPLATES = path.join(ROOT, "templates", "legal");
 const HTACCESS_START = "# generated:languages";
@@ -99,6 +100,31 @@ export function updateIndex(html, results, lang) {
   return `${html.slice(0, start + INDEX_START.length)}\n${items.join("")}${indent}${html.slice(end)}`;
 }
 
+// The entries of projects that are not built in this run are read back from the home pages they were written to.
+export function readIndex(homes) {
+  const entries = new Map();
+  for (const [lang, html] of Object.entries(homes)) {
+    const start = html.indexOf(INDEX_START);
+    const end = html.indexOf(INDEX_END);
+    if (start < 0 || end < start) continue;
+    for (const [, slug, linkLang, logo, title] of html.slice(start, end).matchAll(INDEX_ITEM)) {
+      const entry = entries.get(slug) ?? { title: decodeEntities(title), logo: logo ? decodeEntities(logo) : null, languages: [] };
+      if (linkLang === lang) entry.languages.push(lang);
+      entries.set(slug, entry);
+    }
+  }
+  return entries;
+}
+
+export function homeEntries(projects, results, previous) {
+  const built = new Map(results.map((r) => [r.project.slug, r]));
+  return projects.flatMap((project) => {
+    if (built.has(project.slug)) return [built.get(project.slug)];
+    const entry = previous.get(project.slug);
+    return entry ? [{ project, ...entry }] : [];
+  });
+}
+
 const HOME_TEXTS = {
   en: {
     intro: "Open-source projects by TripleT3005",
@@ -152,6 +178,15 @@ export function updateHtaccess(htaccess) {
   const end = htaccess.indexOf(HTACCESS_END);
   if (start < 0 || end < start) return `${htaccess.replace(/\n*$/, "\n")}${block}`;
   return htaccess.slice(0, start) + block + htaccess.slice(end + HTACCESS_END.length).replace(/^\n/, "");
+}
+
+function readHomes() {
+  return Object.fromEntries(
+    SUPPORTED_LANGUAGES.map((lang) => {
+      const file = path.join(PUBLIC, lang, "index.html");
+      return [lang, fs.existsSync(file) ? fs.readFileSync(file, "utf8") : ""];
+    }),
+  );
 }
 
 function writeHome(results) {
@@ -269,7 +304,7 @@ function main() {
     }
   }
   for (const { project, files } of results) writeProject(project.slug, files);
-  writeHome(results);
+  writeHome(args.only ? homeEntries(projects, results, readIndex(readHomes())) : results);
   writeLegal();
   for (const [source, target] of SITE_ICONS) fs.copyFileSync(path.join(ICON_DIRECTORY, source), path.join(PUBLIC, target));
   fs.writeFileSync(path.join(PUBLIC, "sitemap.xml"), buildSitemap(PUBLIC));
