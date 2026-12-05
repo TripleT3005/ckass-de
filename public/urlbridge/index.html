@@ -250,9 +250,11 @@ Which protocols exist, which program each one starts and which values are allowe
 <ul>
 <li>Only SYSTEM, Administrators and TrustedInstaller may be able to modify the file (write, append, delete, change permissions or owner) and the folder that contains it (the same, plus creating files or subfolders, to prevent DLL planting).</li>
 <li>In every folder above that, up to the drive root, nobody else may delete or rename entries or change permissions or owner, so that no folder on the path can be swapped. Creating new folders there is tolerated, because Windows allows it on <code>C:\</code> by default.</li>
+<li>If the path passes a junction or symbolic link, the folders of the real location are checked the same way, and a local program must really be on a fixed drive.</li>
 <li>The owner must be one of these as well. Inherit-only entries such as <code>CREATOR OWNER</code> are ignored.</li>
 <li>Permissions that cannot be read count as a failure.</li>
 <li>Programs on network shares (UNC paths) are not checked. Write access there is managed on the file server, often with time-based or just-in-time permissions that UrlBridge cannot evaluate; protecting the share is the file server administrator's responsibility.</li>
+<li>Shares on this computer itself (<code>\\localhost\…</code>, <code>\\127.0.0.1\…</code>, its own computer name) are rejected, because they would skip the check above; use the local path instead.</li>
 </ul>
 <h4 id="event-log">Event log</h4>
 <p>Source <code>UrlBridge</code> in the <em>Application</em> log, with the Windows user of the call. There is no log file. A <code>%</code> in the entry is written as the full-width <code>％</code>, because the Event Viewer would treat sequences such as <code>%20</code> from a percent-encoded link as placeholders and change the text.</p>

@@ -250,9 +250,11 @@ Welche Protokolle es gibt, welches Programm sie starten und welche Werte erlaubt
 <ul>
 <li>Nur SYSTEM, Administratoren und TrustedInstaller dürfen die Datei verändern können (schreiben, anhängen, löschen, Rechte oder Besitzer ändern), ebenso den Ordner, in dem sie liegt (dort zusätzlich: Dateien oder Unterordner anlegen, gegen untergeschobene DLLs).</li>
 <li>In allen Ordnern darüber bis zur Laufwerkswurzel darf niemand sonst Einträge löschen oder umbenennen oder Rechte oder Besitzer ändern, damit kein Ordner auf dem Pfad ausgetauscht werden kann. Das Anlegen neuer Ordner wird dort hingenommen, weil Windows es auf <code>C:\</code> standardmäßig erlaubt.</li>
+<li>Führt der Pfad über eine Junction oder einen symbolischen Link, werden die Ordner am tatsächlichen Ort genauso geprüft, und ein lokales Programm muss auch tatsächlich auf einem fest eingebauten Laufwerk liegen.</li>
 <li>Auch der Besitzer muss einer von diesen sein. Nur vererbende Einträge wie <code>CREATOR OWNER</code> werden ignoriert.</li>
 <li>Lassen sich die Rechte nicht lesen, gilt das als Fehler.</li>
 <li>Programme auf Netzwerkfreigaben (UNC-Pfade) werden nicht geprüft. Schreibrechte werden dort auf dem Dateiserver verwaltet, oft zeitlich begrenzt oder erst bei Bedarf vergeben, was UrlBridge nicht bewerten kann; für den Schutz der Freigabe ist der Administrator des Dateiservers verantwortlich.</li>
+<li>Freigaben auf dem eigenen Rechner (<code>\\localhost\…</code>, <code>\\127.0.0.1\…</code>, der eigene Rechnername) werden abgelehnt, weil sie die Prüfung oben umgehen würden; stattdessen den lokalen Pfad verwenden.</li>
 </ul>
 <h4 id="ereignisprotokoll">Ereignisprotokoll</h4>
 <p>Quelle <code>UrlBridge</code> im Protokoll <em>Anwendung</em>, mit dem Windows-Benutzer des Aufrufs. Eine Logdatei gibt es nicht. Ein <code>%</code> steht im Eintrag als breites <code>％</code>, weil die Ereignisanzeige Folgen wie <code>%20</code> aus einem prozentkodierten Link sonst als Platzhalter behandeln und den Text verändern würde.</p>
