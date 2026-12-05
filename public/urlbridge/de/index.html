@@ -255,7 +255,7 @@ Welche Protokolle es gibt, welches Programm sie starten und welche Werte erlaubt
 <li>Programme auf Netzwerkfreigaben (UNC-Pfade) werden nicht geprüft. Schreibrechte werden dort auf dem Dateiserver verwaltet, oft zeitlich begrenzt oder erst bei Bedarf vergeben, was UrlBridge nicht bewerten kann; für den Schutz der Freigabe ist der Administrator des Dateiservers verantwortlich.</li>
 </ul>
 <h4 id="ereignisprotokoll">Ereignisprotokoll</h4>
-<p>Quelle <code>UrlBridge</code> im Protokoll <em>Anwendung</em>, mit dem Windows-Benutzer des Aufrufs. Eine Logdatei gibt es nicht.</p>
+<p>Quelle <code>UrlBridge</code> im Protokoll <em>Anwendung</em>, mit dem Windows-Benutzer des Aufrufs. Eine Logdatei gibt es nicht. Ein <code>%</code> steht im Eintrag als breites <code>％</code>, weil die Ereignisanzeige Folgen wie <code>%20</code> aus einem prozentkodierten Link sonst als Platzhalter behandeln und den Text verändern würde.</p>
 <div class="table"><table>
 <thead><tr><th>Ereignis-ID</th><th>Stufe</th><th>Bedeutung</th></tr></thead>
 <tbody>
