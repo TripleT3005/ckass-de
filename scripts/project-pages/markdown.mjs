@@ -271,7 +271,7 @@ export function inlineText(src, trim = true) {
 
 // Blocks
 
-const FENCE = /^( {0,3})(`{3,}|~{3,})\s*([^`\s]*)[^`]*$/;
+export const FENCE = /^( {0,3})(`{3,}|~{3,})\s*([^`\s]*)[^`]*$/;
 export const ATX = /^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$/;
 const HR = /^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$/;
 const QUOTE = /^ {0,3}> ?/;
@@ -282,6 +282,11 @@ const BLOCK_TAGS = new Set(
     " ",
   ),
 );
+
+export function closesFence(line, marker) {
+  const close = new RegExp(`^ {0,3}${marker[0] === "`" ? "`" : "~"}{${marker.length},}\\s*$`);
+  return close.test(line);
+}
 
 function isBlank(line) {
   return line.trim() === "";
@@ -357,8 +362,7 @@ export function parseBlocks(lines, lineNumbers = null) {
       const body = [];
       i++;
       while (i < lines.length) {
-        const close = new RegExp(`^ {0,3}${marker[0] === "`" ? "`" : "~"}{${marker.length},}\\s*$`);
-        if (close.test(lines[i])) {
+        if (closesFence(lines[i], marker)) {
           i++;
           break;
         }

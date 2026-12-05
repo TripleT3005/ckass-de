@@ -130,6 +130,17 @@ test("code blocks end only at a matching fence and run to the end when left open
   assert.deepEqual([...headingIds(lines)], [[5, "heading"]]);
 });
 
+test("a line with backticks in the info string is text for the anchors and the renderer alike", () => {
+  const lines = ["```npm ci``` installs it", "", "## Usage", "<!-- web:skip -->", "hidden", "<!-- /web:skip -->"];
+  assert.deepEqual([...codeBlockLines(lines)], []);
+  assert.deepEqual([...headingIds(lines)], [[2, "usage"]]);
+  assert.deepEqual([...findSkippedLines(lines)].sort(), [3, 4, 5]);
+  assert.deepEqual(
+    parseBlocks(lines.slice(0, 3)).map((b) => b.type),
+    ["paragraph", "heading"],
+  );
+});
+
 // Heading anchors
 
 test("anchors follow GitHub and number duplicates across the whole README", () => {
