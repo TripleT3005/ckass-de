@@ -3,7 +3,7 @@ ErrorDocument 403 /404.html
 Options -Indexes
 # SVGs opened directly must not run scripts or load anything, whatever the upload check misses.
 <IfModule mod_headers.c>
-<FilesMatch "\.svg$">
+<FilesMatch "(?i)\.svg$">
 Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'"
 </FilesMatch>
 </IfModule>
