@@ -26,6 +26,10 @@ export function escapeAttr(value) {
   return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+export function encodePath(p) {
+  return p.split("/").map(encodeURIComponent).join("/");
+}
+
 export function decodeEntities(text) {
   return text.replace(/&(#[0-9]+|#[xX][0-9a-fA-F]+|amp|lt|gt|quot|apos|nbsp);/g, (_, e) => {
     if (e[0] === "#") {

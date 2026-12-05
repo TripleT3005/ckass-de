@@ -1,15 +1,12 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { encodePath } from "./html.mjs";
 
 // GitHub
 
 function gh(args) {
   return execFileSync("gh", ["api", ...args], { maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
-}
-
-function encodePath(p) {
-  return p.split("/").map(encodeURIComponent).join("/");
 }
 
 export function githubSource(repo, branch) {

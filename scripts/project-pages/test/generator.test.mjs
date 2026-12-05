@@ -8,7 +8,7 @@ import { checkImage, generateProject } from "../generate.mjs";
 import { decodeEntities, renderHtml, stripTags } from "../html.mjs";
 import { parseBlocks, renderBlocks, renderInline } from "../markdown.mjs";
 import { acceptLanguagePattern, ZOOM_SCRIPT } from "../page.mjs";
-import { findSkippedLines, githubSlug, headingIds } from "../readme.mjs";
+import { codeBlockLines, findSkippedLines, githubSlug, headingIds } from "../readme.mjs";
 import { buildSitemap } from "../sitemap.mjs";
 import {
   homeAbout,
@@ -122,6 +122,12 @@ test("a stray or nested skip marker is an error", () => {
 
 test("skip markers inside code blocks are ignored", () => {
   assert.deepEqual([...findSkippedLines(["```", "<!-- web:skip -->", "```"])], []);
+});
+
+test("code blocks end only at a matching fence and run to the end when left open", () => {
+  const lines = ["text", "````md", "```", "~~~", "````", "# Heading", "~~~", "# in code"];
+  assert.deepEqual([...codeBlockLines(lines)], [1, 2, 3, 4, 6, 7]);
+  assert.deepEqual([...headingIds(lines)], [[5, "heading"]]);
 });
 
 // Heading anchors
