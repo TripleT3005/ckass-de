@@ -113,7 +113,7 @@ Welche Protokolle es gibt, welches Programm sie starten und welche Werte erlaubt
 </ul>
 <h3 id="installation-1">Installation</h3>
 <p><code>UrlBridge-&lt;Version&gt;-windows-x64.zip</code> von <a href="https://github.com/TripleT3005/UrlBridge/releases" target="_blank" rel="noopener noreferrer">Releases</a> herunterladen und entpacken. Die Installation braucht Administratorrechte; UrlBridge wird immer für alle Benutzer installiert.</p>
-<p>Das Programm ist nicht signiert, daher können SmartScreen oder der Virenscanner warnen. Zur ZIP gibt es eine <code>.sha256</code>-Datei zum Prüfen des Downloads, und die Release-Notizen verlinken einen VirusTotal-Scan. Änderungen stehen im <a href="https://github.com/TripleT3005/UrlBridge/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>.</p>
+<p>Das Programm ist nicht signiert, daher können SmartScreen oder der Virenscanner warnen. Zur ZIP gibt es eine <code>.sha256</code>-Datei zum Prüfen des Downloads, und die Release-Notizen verlinken einen VirusTotal-Scan. Ab der nächsten Version hat die ZIP zusätzlich einen Herkunftsnachweis, der zeigt, dass GitHub Actions sie aus diesem Repository gebaut hat; prüfbar mit <code>gh attestation verify DATEI --repo TripleT3005/UrlBridge</code>. Änderungen stehen im <a href="https://github.com/TripleT3005/UrlBridge/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>.</p>
 <ol>
 <li>Die eigene Konfiguration nach dem Muster von <code>UrlBridge.example.json</code> schreiben (siehe <a href="#konfiguration">Konfiguration</a>).</li>
 <li>Das Installationsskript in einer Windows PowerShell mit Administratorrechten ausführen:</li>
@@ -270,7 +270,7 @@ Welche Protokolle es gibt, welches Programm sie starten und welche Werte erlaubt
 <p>UrlBridge greift selbst nicht auf das Netzwerk zu. Es sendet nichts, ruft nichts ab und prüft nicht auf Updates. Programme auf Netzwerkfreigaben liest Windows wie jede andere Datei. Das Ereignisprotokoll hält zu jedem Aufruf den Windows-Benutzer, das Protokoll, die Werte und das Programm fest.</p>
 <h3 id="lizenz">Lizenz</h3>
 <p><a href="https://github.com/TripleT3005/UrlBridge/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></p>
-<p>Release-Pakete enthalten <code>THIRD-PARTY-LICENSES.txt</code> mit den Lizenzen aller Fremdkomponenten, die in UrlBridge eingebaut sind. Die CI schlägt fehl, wenn eine Abhängigkeit eine Lizenz verwendet, die nicht auf der Erlaubnisliste in <a href="https://github.com/TripleT3005/UrlBridge/blob/main/scripts/third_party_licenses.py" target="_blank" rel="noopener noreferrer"><code>scripts/third_party_licenses.py</code></a> steht.</p>
+<p>Release-Pakete enthalten <code>THIRD-PARTY-LICENSES.txt</code> mit den Lizenzen aller Fremdkomponenten, die in UrlBridge eingebaut sind. Die CI schlägt fehl, wenn eine Abhängigkeit eine Lizenz verwendet, die nicht auf der Erlaubnisliste in <a href="https://github.com/TripleT3005/TripleT3005/blob/main/scripts/third_party_licenses.py" target="_blank" rel="noopener noreferrer"><code>third_party_licenses.py</code></a> steht.</p>
 </section>
 
   <footer><a href="/de/">ckass.de</a> · <a href="https://github.com/TripleT3005/UrlBridge" target="_blank" rel="noopener noreferrer">TripleT3005/UrlBridge</a> · <a href="/imprint/de/">Impressum</a> · <a href="/privacy/de/">Datenschutz</a></footer>

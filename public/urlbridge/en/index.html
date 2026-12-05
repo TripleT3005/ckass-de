@@ -113,7 +113,7 @@ Which protocols exist, which program each one starts and which values are allowe
 </ul>
 <h3 id="installation">Installation</h3>
 <p>Download <code>UrlBridge-&lt;version&gt;-windows-x64.zip</code> from <a href="https://github.com/TripleT3005/UrlBridge/releases" target="_blank" rel="noopener noreferrer">Releases</a> and extract it. Installation requires administrator rights; UrlBridge is always installed for all users.</p>
-<p>The program is not signed, so SmartScreen or your antivirus may warn. The ZIP has a <code>.sha256</code> file to verify the download, and the release notes link a VirusTotal scan. Changes are listed in the <a href="https://github.com/TripleT3005/UrlBridge/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">changelog</a>.</p>
+<p>The program is not signed, so SmartScreen or your antivirus may warn. The ZIP has a <code>.sha256</code> file to verify the download, and the release notes link a VirusTotal scan. From the next version on, the ZIP also has a build provenance attestation showing that GitHub Actions built it from this repository; check it with <code>gh attestation verify FILE --repo TripleT3005/UrlBridge</code>. Changes are listed in the <a href="https://github.com/TripleT3005/UrlBridge/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">changelog</a>.</p>
 <ol>
 <li>Write your configuration based on <code>UrlBridge.example.json</code> (see <a href="#configuration">Configuration</a>).</li>
 <li>Run the installer from an elevated Windows PowerShell:</li>
@@ -270,7 +270,7 @@ Which protocols exist, which program each one starts and which values are allowe
 <p>UrlBridge has no network access of its own. It sends and retrieves nothing and does not check for updates. Programs on network shares are read by Windows like any other file. The event log records the Windows user, the protocol, the values and the program of each call.</p>
 <h3 id="license">License</h3>
 <p><a href="https://github.com/TripleT3005/UrlBridge/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></p>
-<p>Release packages include <code>THIRD-PARTY-LICENSES.txt</code> with the licenses of all third-party components built into UrlBridge. The CI fails if a dependency uses a license that is not on the allow list in <a href="https://github.com/TripleT3005/UrlBridge/blob/main/scripts/third_party_licenses.py" target="_blank" rel="noopener noreferrer"><code>scripts/third_party_licenses.py</code></a>.</p>
+<p>Release packages include <code>THIRD-PARTY-LICENSES.txt</code> with the licenses of all third-party components built into UrlBridge. The CI fails if a dependency uses a license that is not on the allow list in <a href="https://github.com/TripleT3005/TripleT3005/blob/main/scripts/third_party_licenses.py" target="_blank" rel="noopener noreferrer"><code>third_party_licenses.py</code></a>.</p>
 </section>
 
   <footer><a href="/en/">ckass.de</a> · <a href="https://github.com/TripleT3005/UrlBridge" target="_blank" rel="noopener noreferrer">TripleT3005/UrlBridge</a> · <a href="/imprint/en/">Legal notice</a> · <a href="/privacy/en/">Privacy</a></footer>
