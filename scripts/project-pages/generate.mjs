@@ -1,5 +1,5 @@
 import path from "node:path";
-import { stripTags } from "./html.mjs";
+import { encodePath, stripTags } from "./html.mjs";
 import { inlineText, parseBlocks, renderBlock, renderInline } from "./markdown.mjs";
 import { LANGUAGES, linkButtons, redirectRules, renderPage, SITE, SUPPORTED_LANGUAGES } from "./page.mjs";
 import { findSkippedLines, headingIds } from "./readme.mjs";
@@ -44,10 +44,6 @@ export function checkImage(file, data) {
 }
 
 // Links
-
-function encodePath(p) {
-  return p.split("/").map(encodeURIComponent).join("/");
-}
 
 function resolveRepoPath(target) {
   const clean = target.startsWith("/") ? target.slice(1) : target;
