@@ -1,19 +1,19 @@
-import { ATX, inlineText } from "./markdown.mjs";
+import { ATX, closesFence, FENCE, inlineText } from "./markdown.mjs";
 
 // Code blocks
-
-const FENCE = /^ {0,3}(`{3,}|~{3,})/;
 
 export function codeBlockLines(lines) {
   const code = new Set();
   let fence = null;
   lines.forEach((line, i) => {
-    const f = FENCE.exec(line);
-    if (f) {
-      if (!fence) fence = f[1];
-      else if (f[1][0] === fence[0] && f[1].length >= fence.length && line.trim() === f[1]) fence = null;
+    if (fence) {
       code.add(i);
-    } else if (fence) {
+      if (closesFence(line, fence)) fence = null;
+      return;
+    }
+    const open = FENCE.exec(line);
+    if (open) {
+      fence = open[2];
       code.add(i);
     }
   });
