@@ -255,7 +255,7 @@ Which protocols exist, which program each one starts and which values are allowe
 <li>Programs on network shares (UNC paths) are not checked. Write access there is managed on the file server, often with time-based or just-in-time permissions that UrlBridge cannot evaluate; protecting the share is the file server administrator's responsibility.</li>
 </ul>
 <h4 id="event-log">Event log</h4>
-<p>Source <code>UrlBridge</code> in the <em>Application</em> log, with the Windows user of the call. There is no log file.</p>
+<p>Source <code>UrlBridge</code> in the <em>Application</em> log, with the Windows user of the call. There is no log file. A <code>%</code> in the entry is written as the full-width <code>％</code>, because the Event Viewer would treat sequences such as <code>%20</code> from a percent-encoded link as placeholders and change the text.</p>
 <div class="table"><table>
 <thead><tr><th>Event ID</th><th>Level</th><th>Meaning</th></tr></thead>
 <tbody>
