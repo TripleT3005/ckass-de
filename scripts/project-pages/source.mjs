@@ -13,7 +13,9 @@ function encodePath(p) {
 }
 
 export function githubSource(repo, branch) {
-  const commit = gh([`repos/${repo}/commits/${encodeURIComponent(branch)}`, "--jq", ".sha"]).toString("utf8").trim();
+  const commit = gh([`repos/${repo}/commits/${encodeURIComponent(branch)}`, "--jq", ".sha"])
+    .toString("utf8")
+    .trim();
   if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error(`${repo}: could not resolve branch ${branch}`);
   const listing = JSON.parse(gh([`repos/${repo}/git/trees/${commit}?recursive=1`]).toString("utf8"));
   if (listing.truncated) throw new Error(`${repo}: file list is truncated`);

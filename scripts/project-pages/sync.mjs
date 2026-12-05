@@ -3,7 +3,19 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateProject } from "./generate.mjs";
 import { escapeAttr, escapeText } from "./html.mjs";
-import { GENERATED_MARK, homeData, languageSwitch, LEGAL_PAGES, legalLinks, openGraph, redirectRules, renderLegalPage, SITE, SUPPORTED_LANGUAGES, SWITCH_STYLE } from "./page.mjs";
+import {
+  GENERATED_MARK,
+  homeData,
+  LEGAL_PAGES,
+  languageSwitch,
+  legalLinks,
+  openGraph,
+  redirectRules,
+  renderLegalPage,
+  SITE,
+  SUPPORTED_LANGUAGES,
+  SWITCH_STYLE,
+} from "./page.mjs";
 import { buildSitemap } from "./sitemap.mjs";
 import { githubSource, localSource } from "./source.mjs";
 
@@ -31,10 +43,12 @@ export function loadProjects(file) {
   return projects.map((p, i) => {
     const where = `projects.json[${i}]`;
     if (typeof p.repo !== "string" || !/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(p.repo)) throw new Error(`${where}: "repo" must look like owner/name`);
-    if (typeof p.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)) throw new Error(`${where}: "slug" must be lowercase letters, digits and hyphens`);
+    if (typeof p.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug))
+      throw new Error(`${where}: "slug" must be lowercase letters, digits and hyphens`);
     if (typeof p.branch !== "string" || !/^[A-Za-z0-9._/-]+$/.test(p.branch) || p.branch.includes("..")) throw new Error(`${where}: "branch" is invalid`);
     if (p.download !== undefined && typeof p.download !== "boolean") throw new Error(`${where}: "download" must be true or false`);
-    if (p.changelog !== undefined && (typeof p.changelog !== "string" || /^[A-Za-z][A-Za-z0-9+.-]*:|^\/|\.\./.test(p.changelog))) throw new Error(`${where}: "changelog" must be a path inside the repository`);
+    if (p.changelog !== undefined && (typeof p.changelog !== "string" || /^[A-Za-z][A-Za-z0-9+.-]*:|^\/|\.\./.test(p.changelog)))
+      throw new Error(`${where}: "changelog" must be a path inside the repository`);
     if (SUPPORTED_LANGUAGES.includes(p.slug)) throw new Error(`${where}: slug "${p.slug}" is reserved for the home page`);
     if (Object.hasOwn(LEGAL_PAGES, p.slug)) throw new Error(`${where}: slug "${p.slug}" is reserved for a legal page`);
     if (slugs.has(p.slug)) throw new Error(`${where}: slug "${p.slug}" is used twice`);
@@ -89,12 +103,14 @@ const HOME_TEXTS = {
   en: {
     intro: "Open-source projects by TripleT3005",
     and: "and",
-    about: "Hi, I'm Christoph Kaß, known online as TripleT3005. Grew up with CRT monitors and dial-up beeps, now working as an IT systems administrator and building open-source tools on the side that make IT and everyday life a bit easier. Every now and then I stream on Twitch. Questions, ideas or just want to say hi? Discord is the quickest way to reach me.",
+    about:
+      "Hi, I'm Christoph Kaß, known online as TripleT3005. Grew up with CRT monitors and dial-up beeps, now working as an IT systems administrator and building open-source tools on the side that make IT and everyday life a bit easier. Every now and then I stream on Twitch. Questions, ideas or just want to say hi? Discord is the quickest way to reach me.",
   },
   de: {
     intro: "Open-Source-Projekte von TripleT3005",
     and: "und",
-    about: "Hi, ich bin Christoph Kaß, online TripleT3005. Aufgewachsen mit Röhrenmonitor und Modem-Gepiepe, arbeite ich heute als IT-Systemadministrator und baue nebenbei Open-Source-Tools, die IT und Alltag etwas einfacher machen. Ab und zu streame ich auf Twitch. Fragen, Ideen oder einfach Hallo sagen? Am schnellsten erreichst du mich auf Discord.",
+    about:
+      "Hi, ich bin Christoph Kaß, online TripleT3005. Aufgewachsen mit Röhrenmonitor und Modem-Gepiepe, arbeite ich heute als IT-Systemadministrator und baue nebenbei Open-Source-Tools, die IT und Alltag etwas einfacher machen. Ab und zu streame ich auf Twitch. Fragen, Ideen oder einfach Hallo sagen? Am schnellsten erreichst du mich auf Discord.",
   },
 };
 
@@ -194,7 +210,11 @@ function summary(results) {
   const list = (lang) =>
     results
       .map(({ project, title, commit }) => {
-        const at = commit ? (lang === "de" ? ` auf Stand [\`${commit.slice(0, 7)}\`](https://github.com/${project.repo}/commit/${commit})` : ` at [\`${commit.slice(0, 7)}\`](https://github.com/${project.repo}/commit/${commit})`) : "";
+        const at = commit
+          ? lang === "de"
+            ? ` auf Stand [\`${commit.slice(0, 7)}\`](https://github.com/${project.repo}/commit/${commit})`
+            : ` at [\`${commit.slice(0, 7)}\`](https://github.com/${project.repo}/commit/${commit})`
+          : "";
         return `- ${title} (\`/${project.slug}/\`) ${lang === "de" ? "aus" : "from"} \`${project.repo}\`${at}`;
       })
       .join("\n");

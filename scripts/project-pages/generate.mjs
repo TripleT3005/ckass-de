@@ -200,7 +200,7 @@ export function generateProject(project, source) {
   );
 
   const titleBlock = blocks[0];
-  if (!titleBlock || titleBlock.type !== "heading" || titleBlock.level !== 1) throw new Error(`${project.repo}: README.md must start with a "# Title" heading`);
+  if (titleBlock?.type !== "heading" || titleBlock.level !== 1) throw new Error(`${project.repo}: README.md must start with a "# Title" heading`);
   const titleRendered = renderInline(titleBlock.text, ctx);
   const logo = /<img src="([^"]*)"/.exec(titleRendered)?.[1] ?? null;
   const titleHtml = titleRendered.replace(/<img[^>]*>/g, "").trim();
