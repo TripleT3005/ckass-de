@@ -113,7 +113,7 @@ Windows 11 versteckt jedes neue Tray-Icon hinter dem <code>^</code>-Überlaufmen
 <li><strong>Installer</strong> <code>TrayReveal-&lt;Version&gt;-windows-x64-setup.exe</code> – installiert für den aktuellen Benutzer (Standard, ohne Administratorrechte) oder für alle Benutzer, legt einen Startmenü-Eintrag an und startet TrayReveal auf Wunsch mit Windows. Entfernen lässt es sich unter Einstellungen → Apps.</li>
 <li><strong>Portabel</strong> <code>TrayReveal-&lt;Version&gt;-windows-x64.zip</code> – in einen beliebigen Ordner entpacken und <code>TrayReveal.exe</code> starten. Der Ordner <code>lang</code> bleibt neben dem Programm.</li>
 </ul>
-<p>Das Programm ist nicht signiert, deshalb warnt SmartScreen beim ersten Start eventuell: „Weitere Informationen“ → „Trotzdem ausführen“. Zu jeder Datei gibt es eine <code>.sha256</code>-Datei zum Prüfen des Downloads, und die Release-Notizen verlinken einen VirusTotal-Scan. Änderungen stehen im <a href="https://github.com/TripleT3005/TrayReveal/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>.</p>
+<p>Das Programm ist nicht signiert, deshalb warnt SmartScreen beim ersten Start eventuell: „Weitere Informationen“ → „Trotzdem ausführen“. Zu jeder Datei gibt es eine <code>.sha256</code>-Datei zum Prüfen des Downloads, und die Release-Notizen verlinken einen VirusTotal-Scan. Ab Version 1.1.5 hat jede Datei zusätzlich einen Herkunftsnachweis, der zeigt, dass GitHub Actions sie aus diesem Repository gebaut hat; prüfen mit <code>gh attestation verify DATEI --repo TripleT3005/TrayReveal</code>. Änderungen stehen im <a href="https://github.com/TripleT3005/TrayReveal/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>.</p>
 <h4 id="installer-parameter">Installer-Parameter</h4>
 <p>Der Installer versteht die üblichen Inno-Setup-Parameter, z. B. für eine stille Installation:</p>
 <div class="table"><table>
@@ -167,7 +167,7 @@ TrayReveal wartet auf Änderungen an diesem Schlüssel (ohne regelmäßiges Abfr
 </ul>
 <h3 id="lizenz">Lizenz</h3>
 <p><a href="https://github.com/TripleT3005/TrayReveal/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></p>
-<p>Release-Pakete und Installer enthalten <code>THIRD-PARTY-LICENSES.txt</code> mit den Lizenzen aller Fremdkomponenten, die in TrayReveal eingebaut sind. Die CI schlägt fehl, wenn eine Abhängigkeit eine Lizenz verwendet, die nicht auf der Liste erlaubter Lizenzen in <a href="https://github.com/TripleT3005/TrayReveal/blob/main/scripts/third_party_licenses.py" target="_blank" rel="noopener noreferrer"><code>scripts/third_party_licenses.py</code></a> steht.</p>
+<p>Release-Pakete und Installer enthalten <code>THIRD-PARTY-LICENSES.txt</code> mit den Lizenzen aller Fremdkomponenten, die in TrayReveal eingebaut sind. Die CI schlägt fehl, wenn eine Abhängigkeit eine Lizenz verwendet, die nicht auf der Liste erlaubter Lizenzen in <a href="https://github.com/TripleT3005/TripleT3005/blob/main/scripts/third_party_licenses.py" target="_blank" rel="noopener noreferrer"><code>third_party_licenses.py</code></a> steht.</p>
 </section>
 
   <footer><a href="/de/">ckass.de</a> · <a href="https://github.com/TripleT3005/TrayReveal" target="_blank" rel="noopener noreferrer">TripleT3005/TrayReveal</a> · <a href="/imprint/de/">Impressum</a> · <a href="/privacy/de/">Datenschutz</a></footer>
