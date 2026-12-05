@@ -10,7 +10,18 @@ import { parseBlocks, renderBlocks, renderInline } from "../markdown.mjs";
 import { acceptLanguagePattern, ZOOM_SCRIPT } from "../page.mjs";
 import { findSkippedLines, githubSlug, headingIds } from "../readme.mjs";
 import { buildSitemap } from "../sitemap.mjs";
-import { homeAbout, homeDescription, loadProjects, renderHome, renderLegal, SITE_ICONS, updateHtaccess, updateIndex } from "../sync.mjs";
+import {
+  homeAbout,
+  homeDescription,
+  homeEntries,
+  loadProjects,
+  readIndex,
+  renderHome,
+  renderLegal,
+  SITE_ICONS,
+  updateHtaccess,
+  updateIndex,
+} from "../sync.mjs";
 
 // Helpers
 
@@ -335,6 +346,28 @@ test("project list on the home page links to the page in the same language", () 
     updateIndex(html, results, "de"),
     '<ul>\n    <li>old</li>\n    <!-- generated:projects -->\n    <li><a href="/demo/de/"><img src="/demo/assets/logo.svg" alt="" width="20" height="20">Demo</a></li>\n    <li><a href="/solo/">Solo</a></li>\n    <!-- /generated:projects -->\n</ul>',
   );
+});
+
+test("building single projects keeps the other projects on the home page", () => {
+  const html = "<ul>\n    <!-- generated:projects -->\n    <!-- /generated:projects -->\n</ul>";
+  const projects = [{ slug: "demo" }, { slug: "solo" }, { slug: "plain" }, { slug: "new" }];
+  const written = [
+    { project: projects[0], title: "Demo & Co", logo: "assets/logo one.svg", languages: ["en", "de"] },
+    { project: projects[1], title: "Solo", logo: null, languages: ["de"] },
+    { project: projects[2], title: "Plain", logo: null, languages: [] },
+  ];
+  const homes = { en: updateIndex(html, written, "en"), de: updateIndex(html, written, "de") };
+  const rebuilt = { project: projects[1], title: "Solo 2", logo: "icon.png", languages: ["en"] };
+  const entries = homeEntries(projects, [rebuilt], readIndex(homes));
+  assert.deepEqual(
+    entries.map((e) => e.project.slug),
+    ["demo", "solo", "plain"],
+  );
+  assert.equal(entries[1], rebuilt);
+  for (const lang of ["en", "de"]) {
+    assert.equal(updateIndex(html, entries, lang), updateIndex(html, [written[0], rebuilt, written[2]], lang));
+  }
+  assert.equal(homeDescription(entries, "en"), "Open-source projects by TripleT3005: Demo & Co, Solo 2 and Plain.");
 });
 
 test("home pages get the language, flags and alternates", () => {
