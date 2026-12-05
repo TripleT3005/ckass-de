@@ -16,8 +16,19 @@ jobs:
         with:
           persist-credentials: false
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Check formatting and lint
+        run: npm run check
+
       - name: Test generator
-        run: node --test scripts/project-pages/test/*.test.mjs
+        run: npm test
 
       - name: Check links
         run: node scripts/project-pages/check.mjs

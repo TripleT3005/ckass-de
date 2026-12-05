@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { test } from "node:test";
 import os from "node:os";
 import path from "node:path";
+import { test } from "node:test";
 import { checkSite, checkSiteIcons, checkSitemap } from "../check.mjs";
 import { checkImage, generateProject } from "../generate.mjs";
-import { acceptLanguagePattern, ZOOM_SCRIPT } from "../page.mjs";
 import { decodeEntities, renderHtml, stripTags } from "../html.mjs";
 import { parseBlocks, renderBlocks, renderInline } from "../markdown.mjs";
+import { acceptLanguagePattern, ZOOM_SCRIPT } from "../page.mjs";
 import { findSkippedLines, githubSlug, headingIds } from "../readme.mjs";
 import { buildSitemap } from "../sitemap.mjs";
 import { homeAbout, homeDescription, loadProjects, renderHome, renderLegal, SITE_ICONS, updateHtaccess, updateIndex } from "../sync.mjs";
@@ -116,7 +116,17 @@ test("skip markers inside code blocks are ignored", () => {
 // Heading anchors
 
 test("anchors follow GitHub and number duplicates across the whole README", () => {
-  const ids = headingIds(["# Firmware", "## How it works", "```", "# Firmware", "```", "## Firmware", "### Firmware", "## Installer-Parameter", "## Über `code`!"]);
+  const ids = headingIds([
+    "# Firmware",
+    "## How it works",
+    "```",
+    "# Firmware",
+    "```",
+    "## Firmware",
+    "### Firmware",
+    "## Installer-Parameter",
+    "## Über `code`!",
+  ]);
   assert.deepEqual([...ids.values()], ["firmware", "how-it-works", "firmware-1", "firmware-2", "installer-parameter", "über-code"]);
   assert.equal(githubSlug(" FlexPad"), "-flexpad");
 });
@@ -134,8 +144,14 @@ test("renders lists, nested lists, tables and code", () => {
 test("raw HTML is limited to p, img and br", () => {
   const warnings = [];
   const ctx = { image: (src) => src, warn: (w) => warnings.push(w) };
-  const html = renderHtml('<p onclick="x"><img src="a.png" onerror="alert(1)" alt="x" width="49%" style="x"><script>alert(1)</script><a href="javascript:x">y</a></p>', ctx);
-  assert.equal(html, '<p><img src="a.png" alt="x" width="49%" loading="lazy" decoding="async">&lt;script&gt;alert(1)&lt;/script&gt;&lt;a href=&quot;javascript:x&quot;&gt;y&lt;/a&gt;</p>');
+  const html = renderHtml(
+    '<p onclick="x"><img src="a.png" onerror="alert(1)" alt="x" width="49%" style="x"><script>alert(1)</script><a href="javascript:x">y</a></p>',
+    ctx,
+  );
+  assert.equal(
+    html,
+    '<p><img src="a.png" alt="x" width="49%" loading="lazy" decoding="async">&lt;script&gt;alert(1)&lt;/script&gt;&lt;a href=&quot;javascript:x&quot;&gt;y&lt;/a&gt;</p>',
+  );
   assert.equal(warnings.length, 4);
 });
 
@@ -161,7 +177,10 @@ test("generates one page per language with rewritten links and skipped sections 
   const en = files.get("en/index.html");
   const de = files.get("de/index.html");
   for (const html of [en, de]) {
-    assert.doesNotMatch(html.replace(ZOOM_SCRIPT, ""), /Build it|Bauen\.|id="building"|id="bauen"|id="firmware-1"|id="firmware-3"|<script(?! type="application\/ld\+json")/);
+    assert.doesNotMatch(
+      html.replace(ZOOM_SCRIPT, ""),
+      /Build it|Bauen\.|id="building"|id="bauen"|id="firmware-1"|id="firmware-3"|<script(?! type="application\/ld\+json")/,
+    );
     assert.match(html, /href="https:\/\/github.com\/owner\/demo\/releases\/latest"[^>]*>Download</);
     assert.match(html, /href="https:\/\/github.com\/owner\/demo\/blob\/main\/app\/CHANGELOG.md"[^>]*>Changelog</);
     assert.match(html, /<link rel="alternate" hreflang="de" href="https:\/\/ckass.de\/demo\/de\/">/);
@@ -228,7 +247,9 @@ test("project pages describe the project as free software with breadcrumbs", () 
     breadcrumbs.itemListElement.map((i) => i.item),
     ["https://ckass.de/de/", "https://ckass.de/demo/de/"],
   );
-  const single = generateProject({ ...PROJECT, download: false }, memorySource({ ...demoFiles(), "README.md": "# Demo\n\nDemo is a tool.\n" })).files.get("index.html");
+  const single = generateProject({ ...PROJECT, download: false }, memorySource({ ...demoFiles(), "README.md": "# Demo\n\nDemo is a tool.\n" })).files.get(
+    "index.html",
+  );
   const [singleApp, singleCrumbs] = structuredData(single)[0]["@graph"];
   assert.equal(singleApp.downloadUrl, undefined);
   assert.equal(singleCrumbs.itemListElement[0].item, "https://ckass.de/");
@@ -245,13 +266,13 @@ test("the redirect picks the first supported browser language", () => {
   const pattern = new RegExp(acceptLanguagePattern("de", ["en", "de"]), "i");
   const cases = {
     "de-DE,de;q=0.9,en;q=0.8": true,
-    "de": true,
+    de: true,
     "DE-AT": true,
     "fr-FR,fr;q=0.9,de;q=0.8,en;q=0.7": true,
     "en-US,en;q=0.9,de;q=0.8": false,
     "en-GB,de": false,
     "fr-FR,it": false,
-    "dense": false,
+    dense: false,
     "": false,
   };
   for (const [header, german] of Object.entries(cases)) assert.equal(pattern.test(header), german, header);
@@ -274,17 +295,23 @@ test("the link check finds missing anchors and active content", () => {
   assert.match(checkSite(dir).problems.join(), /missing anchor/);
   fs.writeFileSync(path.join(dir, "demo", "de", "index.html"), files.get("de/index.html").replace("</main>", "<script>alert(1)</script></main>"));
   assert.match(checkSite(dir).problems.join(), /active content/);
-  fs.writeFileSync(path.join(dir, "demo", "de", "index.html"), files.get("de/index.html").replace("</head>", '<script type="application/ld+json">{oops</script></head>'));
+  fs.writeFileSync(
+    path.join(dir, "demo", "de", "index.html"),
+    files.get("de/index.html").replace("</head>", '<script type="application/ld+json">{oops</script></head>'),
+  );
   assert.match(checkSite(dir).problems.join(), /invalid structured data/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
 test("broken links and missing images stop the generator", () => {
   const readme = "# Demo\n\n## English\n\nText [x](missing.md) [y](#nowhere) ![z](assets/none.png)\n";
-  assert.throws(() => generateProject(PROJECT, memorySource({ ...demoFiles(), "README.md": readme })), (error) => {
-    assert.equal(error.problems.length, 3);
-    return true;
-  });
+  assert.throws(
+    () => generateProject(PROJECT, memorySource({ ...demoFiles(), "README.md": readme })),
+    (error) => {
+      assert.equal(error.problems.length, 3);
+      return true;
+    },
+  );
 });
 
 test("images must be safe files of the declared type", () => {
@@ -311,7 +338,8 @@ test("project list on the home page links to the page in the same language", () 
 });
 
 test("home pages get the language, flags and alternates", () => {
-  const template = '<html lang="{{lang}}">\n<head>{{head}}\n<style>{{switchStyle}}</style></head>\n<body>\n{{switch}}\n<ul>\n<!-- generated:projects -->\n<!-- /generated:projects -->\n</ul>';
+  const template =
+    '<html lang="{{lang}}">\n<head>{{head}}\n<style>{{switchStyle}}</style></head>\n<body>\n{{switch}}\n<ul>\n<!-- generated:projects -->\n<!-- /generated:projects -->\n</ul>';
   const results = [{ project: { slug: "demo" }, title: "Demo", logo: null, languages: ["en", "de"] }];
   const de = renderHome(template, results, "de", "/de/");
   assert.match(de, /<html lang="de">/);
@@ -325,7 +353,7 @@ test("home pages get the language, flags and alternates", () => {
   assert.equal(profile.url, "https://ckass.de/de/");
   assert.match(de, /<link rel="alternate" hreflang="en" href="https:\/\/ckass.de\/en\/">/);
   assert.match(de, /\.switch a\[aria-current="page"\]/);
-  assert.match(de, /\n<nav class="switch" aria-label="Language \/ Sprache">\n  <a href="\/en\/" hreflang="en"/);
+  assert.match(de, /\n<nav class="switch" aria-label="Language \/ Sprache">\n {2}<a href="\/en\/" hreflang="en"/);
   assert.match(de, /<a href="\/de\/" hreflang="de" lang="de" aria-current="page"/);
   assert.match(de, /<li><a href="\/demo\/de\/">Demo<\/a><\/li>/);
   assert.doesNotMatch(de, /\{\{/);
@@ -408,9 +436,16 @@ test("email addresses on legal pages are written as character references", () =>
 });
 
 test("every page links to the legal pages in its own language", () => {
-  const template = '<html lang="{{lang}}">\n<head>{{head}}</head>\n<body>\n{{switch}}\n<ul>\n<!-- generated:projects -->\n<!-- /generated:projects -->\n</ul>\n<footer>{{legal}}</footer>';
-  assert.match(renderHome(template, [], "de", "/de/"), /<footer><a href="\/imprint\/de\/">Impressum<\/a> · <a href="\/privacy\/de\/">Datenschutz<\/a><\/footer>/);
-  assert.match(renderHome(template, [], "en", "/en/"), /<footer><a href="\/imprint\/en\/">Legal notice<\/a> · <a href="\/privacy\/en\/">Privacy<\/a><\/footer>/);
+  const template =
+    '<html lang="{{lang}}">\n<head>{{head}}</head>\n<body>\n{{switch}}\n<ul>\n<!-- generated:projects -->\n<!-- /generated:projects -->\n</ul>\n<footer>{{legal}}</footer>';
+  assert.match(
+    renderHome(template, [], "de", "/de/"),
+    /<footer><a href="\/imprint\/de\/">Impressum<\/a> · <a href="\/privacy\/de\/">Datenschutz<\/a><\/footer>/,
+  );
+  assert.match(
+    renderHome(template, [], "en", "/en/"),
+    /<footer><a href="\/imprint\/en\/">Legal notice<\/a> · <a href="\/privacy\/en\/">Privacy<\/a><\/footer>/,
+  );
   const { files } = generateProject(PROJECT, memorySource(demoFiles()));
   assert.match(files.get("de/index.html"), /<a href="\/imprint\/de\/">Impressum<\/a> · <a href="\/privacy\/de\/">Datenschutz<\/a><\/footer>/);
   const single = generateProject(PROJECT, memorySource({ ...demoFiles(), "README.md": "# Demo\n\nDemo is a tool.\n" })).files.get("index.html");

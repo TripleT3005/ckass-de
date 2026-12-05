@@ -23,11 +23,7 @@ export function escapeText(text) {
 }
 
 export function escapeAttr(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 export function decodeEntities(text) {
@@ -89,7 +85,7 @@ export function renderTag(match, ctx) {
       if (ALIGN.has(align)) out += ` align="${align}"`;
       else ctx.warn(`Ignored align "${align}" on <img>`);
     }
-    return out + ' loading="lazy" decoding="async">';
+    return `${out} loading="lazy" decoding="async">`;
   }
   ctx.warn(`Escaped unsupported HTML ${source}`);
   return escapeText(source);

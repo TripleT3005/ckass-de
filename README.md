@@ -36,7 +36,7 @@ Jede Seite verweist per `canonical` auf ihre eigene Adresse und trägt Open-Grap
 
 Das Logo der Website liegt als einzige Quelle in [`assets/icons/icon.svg`](assets/icons); ICO und PNG in allen gängigen Größen entstehen daraus mit [`render-icons.mjs`](https://github.com/TripleT3005/TripleT3005/blob/main/scripts/render-icons.mjs) (`node render-icons.mjs assets/icons`). `sync.mjs` kopiert daraus `favicon.svg`, `favicon.ico` und `icon.png` (Vorschaubild für Linkvorschauen) nach `public/`, `check.mjs` meldet abweichende Kopien. Projektseiten zeigen in Linkvorschauen `assets/icons/icon-256.png` des jeweiligen Repos, sofern es die Datei gibt.
 
-Lokal: `node --test scripts/project-pages/test/*.test.mjs`, `node scripts/project-pages/sync.mjs` (braucht ein angemeldetes `gh`) und `node scripts/project-pages/check.mjs`.
+Lokal: `npm test`, `node scripts/project-pages/sync.mjs` (braucht ein angemeldetes `gh`) und `node scripts/project-pages/check.mjs`. Formatierung und Lint der Skripte prüft [Biome](https://biomejs.dev/) (`npm ci`, dann `npm run check`; `npm run format` korrigiert). Biome ist nur ein Entwicklungswerkzeug, der Generator selbst braucht keine Pakete.
 
 ### Lizenzen
 

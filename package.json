@@ -1,0 +1,13 @@
+{
+  "name": "ckass-de",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "biome ci --error-on-warnings",
+    "format": "biome check --write",
+    "test": "node --test scripts/project-pages/test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10"
+  }
+}

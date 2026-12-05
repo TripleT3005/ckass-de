@@ -143,7 +143,7 @@ export function renderInline(src, ctx, inLink = false) {
         flush();
         out += "<br>\n";
       } else {
-        text = text.replace(/ +$/, "") + "\n";
+        text = `${text.replace(/ +$/, "")}\n`;
       }
       i++;
       while (src[i] === " ") i++;
@@ -278,7 +278,9 @@ const QUOTE = /^ {0,3}> ?/;
 const LIST_ITEM = /^( {0,3})([-+*]|\d{1,9}[.)])( {1,4}(?! )|[ \t]*$)/;
 const TABLE_DELIMITER = /^ {0,3}\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/;
 const BLOCK_TAGS = new Set(
-  "address article aside blockquote body caption center col colgroup dd details dialog dir div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hr html iframe legend li link main menu nav ol optgroup option p param search section summary table tbody td tfoot th thead title tr track ul".split(" "),
+  "address article aside blockquote body caption center col colgroup dd details dialog dir div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hr html iframe legend li link main menu nav ol optgroup option p param search section summary table tbody td tfoot th thead title tr track ul".split(
+    " ",
+  ),
 );
 
 function isBlank(line) {
