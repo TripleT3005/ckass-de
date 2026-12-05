@@ -43,6 +43,7 @@ jobs:
           sudo a2enmod rewrite headers
           sudo rm -rf /var/www/site
           sudo cp -r public /var/www/site
+          sudo cp public/favicon.svg /var/www/site/uppercase-extension.SVG
           printf '%s\n' \
             '<VirtualHost *:80>' \
             '  DocumentRoot /var/www/site' \

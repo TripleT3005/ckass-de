@@ -272,6 +272,12 @@ test("project pages describe the project as free software with breadcrumbs", () 
   assert.equal(singleCrumbs.itemListElement[0].item, "https://ckass.de/");
 });
 
+test("an SVG logo is announced as SVG icon whatever the case of its extension", () => {
+  const readme = README.replace("assets/logo.svg", "assets/Logo.SVG");
+  const { files } = generateProject(PROJECT, memorySource({ ...demoFiles(readme), "assets/Logo.SVG": SVG }));
+  assert.match(files.get("en/index.html"), /<link rel="icon" href="..\/assets\/Logo.SVG" type="image\/svg\+xml">/);
+});
+
 test("structured data cannot close its script element", () => {
   const readme = "# Demo </script><script>alert(1)</script>\n\nDemo is a tool.\n";
   const html = generateProject(PROJECT, memorySource({ ...demoFiles(), "README.md": readme })).files.get("index.html");

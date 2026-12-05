@@ -344,7 +344,7 @@ export function renderPage({
   const switchable = languages.length > 1;
   const home = switchable ? `/${lang}/` : "/";
   const icon = logo
-    ? `<link rel="icon" href="${escapeAttr(logo)}"${logo.endsWith(".svg") ? ' type="image/svg+xml"' : ""}>`
+    ? `<link rel="icon" href="${escapeAttr(logo)}"${logo.toLowerCase().endsWith(".svg") ? ' type="image/svg+xml"' : ""}>`
     : '<link rel="icon" href="/favicon.svg" type="image/svg+xml">';
   const logoImg = logo ? `\n    <img src="${escapeAttr(logo)}" alt="" width="64" height="64">` : "";
   const alternates = switchable
