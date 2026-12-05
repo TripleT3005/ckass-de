@@ -1,22 +1,36 @@
-import { inlineText } from "./markdown.mjs";
+import { ATX, inlineText } from "./markdown.mjs";
 
-// Skip markers
+// Code blocks
 
-const SKIP_START = /^\s*<!--\s*web:skip\s*-->\s*$/;
-const SKIP_END = /^\s*<!--\s*\/web:skip\s*-->\s*$/;
 const FENCE = /^ {0,3}(`{3,}|~{3,})/;
 
-export function findSkippedLines(lines) {
-  const skipped = new Set();
-  let start = -1;
+export function codeBlockLines(lines) {
+  const code = new Set();
   let fence = null;
   lines.forEach((line, i) => {
     const f = FENCE.exec(line);
     if (f) {
       if (!fence) fence = f[1];
       else if (f[1][0] === fence[0] && f[1].length >= fence.length && line.trim() === f[1]) fence = null;
+      code.add(i);
+    } else if (fence) {
+      code.add(i);
     }
-    if (fence && !f) {
+  });
+  return code;
+}
+
+// Skip markers
+
+const SKIP_START = /^\s*<!--\s*web:skip\s*-->\s*$/;
+const SKIP_END = /^\s*<!--\s*\/web:skip\s*-->\s*$/;
+
+export function findSkippedLines(lines) {
+  const skipped = new Set();
+  const code = codeBlockLines(lines);
+  let start = -1;
+  lines.forEach((line, i) => {
+    if (code.has(i)) {
       if (start >= 0) skipped.add(i);
       return;
     }
@@ -47,18 +61,12 @@ export function githubSlug(text) {
 export function headingIds(lines) {
   const ids = new Map();
   const seen = new Map();
-  let fence = null;
+  const code = codeBlockLines(lines);
   lines.forEach((line, i) => {
-    const f = FENCE.exec(line);
-    if (f) {
-      if (!fence) fence = f[1];
-      else if (f[1][0] === fence[0] && f[1].length >= fence.length && line.trim() === f[1]) fence = null;
-      return;
-    }
-    if (fence) return;
-    const m = /^ {0,3}#{1,6}(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$/.exec(line);
+    if (code.has(i)) return;
+    const m = ATX.exec(line);
     if (!m) return;
-    const base = githubSlug(inlineText(m[1] ?? "", false));
+    const base = githubSlug(inlineText(m[2] ?? "", false));
     let id = base;
     let count = seen.get(base) ?? 0;
     while (seen.has(id)) id = `${base}-${++count}`;
