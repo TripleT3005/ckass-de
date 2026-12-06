@@ -87,7 +87,7 @@ dialog.zoom img{display:block;max-width:96vw;max-height:96vh;width:auto;height:a
   </header>
 
 <section id="english">
-<p>Hoplix is a file transfer client for Windows and Linux, written in Rust with <a href="https://iced.rs" target="_blank" rel="noopener noreferrer">iced</a>. It connects to SFTP, SCP, FTP, FTPS and WebDAV servers and to Amazon S3 or S3-compatible storage, transfers files and whole folders, compares and synchronises folders and opens files in external programs. A command-line tool, <code>hoplix-cli</code>, uses the same core.</p>
+<p>Hoplix is a file transfer client for Windows and Linux, written in Rust with <a href="https://iced.rs" target="_blank" rel="noopener noreferrer">iced</a>. It connects to SFTP, FTP, FTPS and WebDAV servers, transfers files and whole folders, compares and synchronises folders and opens files in external programs. A command-line tool, <code>hoplix-cli</code>, uses the same core.</p>
 <div class="links">
   <a href="https://github.com/TripleT3005/Hoplix/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
   <a href="https://github.com/TripleT3005/Hoplix/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
@@ -106,7 +106,7 @@ dialog.zoom img{display:block;max-width:96vw;max-height:96vh;width:auto;height:a
 </p>
 <h3 id="features">Features</h3>
 <ul>
-<li>SFTP, SCP, FTP, FTPS (explicit and implicit TLS), WebDAV and S3 (Amazon S3 and compatible), with SSH agent, one-time codes and other SSH sign-in questions, jump host or SSH relay and SOCKS5 or HTTP proxy</li>
+<li>SFTP, FTP, FTPS (explicit and implicit TLS) and WebDAV, with SSH agent, one-time codes and other SSH sign-in questions, jump host or SSH relay and SOCKS5 or HTTP proxy</li>
 <li>Site manager with folders, export and import; passwords in the system keyring or a file encrypted with a master password</li>
 <li>Transfer queue with resume, parallel and speed limits, a history and optional checksum checks</li>
 <li>Compare and synchronise folders, locally and on servers</li>
@@ -156,7 +156,7 @@ dialog.zoom img{display:block;max-width:96vw;max-height:96vh;width:auto;height:a
 <h3 id="usage">Usage</h3>
 <ul>
 <li>Every local folder and every server opens in its own tab (modern layout), or local folder and server sit side by side in two panes (classic layout). Drag files onto another tab or pane, or use <strong>Copy to…</strong>, to upload, download or copy from one server to another.</li>
-<li><strong>Connect</strong> opens a connection over SFTP, SCP, FTP, FTPS, WebDAV or S3 in a new tab; <strong>Sites</strong> keeps your servers in groups with their sign-in, jump host, proxy and advanced settings.</li>
+<li><strong>Connect</strong> opens a connection over SFTP, FTP, FTPS or WebDAV in a new tab; <strong>Sites</strong> keeps your servers in groups with their sign-in, jump host, proxy and advanced settings.</li>
 <li>The <strong>Transfers</strong> panel at the bottom shows the queue with progress, pause, resume and retry, the history and the checksum results.</li>
 <li><strong>Compare</strong> (Ctrl+D) marks the differences between two folders, <strong>Synchronise…</strong> (Ctrl+Shift+D) copies between them, and <strong>Keep server folder up to date…</strong> uploads local changes by itself.</li>
 <li><strong>Edit</strong> (F4) opens a file in your editor and, for files from a server, offers to upload the saved changes; <strong>Preview</strong> (F3) shows text files next to the list.</li>
@@ -203,8 +203,8 @@ hoplix-cli sync -r website sftp://user@example.com/var/www --key id_ed25519 --de
 <p>All commands, targets and options are described in <a href="https://github.com/TripleT3005/Hoplix/blob/main/docs/cli.md" target="_blank" rel="noopener noreferrer">docs/cli.md</a>.</p>
 <h3 id="how-it-works">How it works</h3>
 <ul>
-<li><code>crates/hoplix-core</code> defines a common file system interface with a local, an SFTP, an SCP, an FTP/FTPS, a WebDAV and an S3 backend, all in pure Rust; <code>crates/hoplix-app</code> contains the iced user interface, <code>crates/hoplix-cli</code> the command-line tool.</li>
-<li>HTTP for WebDAV, S3 and the update check uses <code>hyper</code> (HTTP/1.1 only), XML from servers is read with <code>quick-xml</code> and the release list with <code>serde_json</code>. The SOCKS5 and HTTP CONNECT proxies and the AWS signature are small in-house implementations, without an AWS SDK; TLS uses <code>rustls</code> with the system certificate store.</li>
+<li><code>crates/hoplix-core</code> defines a common file system interface with a local, an SFTP, an FTP/FTPS and a WebDAV backend, all in pure Rust; <code>crates/hoplix-app</code> contains the iced user interface, <code>crates/hoplix-cli</code> the command-line tool.</li>
+<li>HTTP for WebDAV and the update check uses <code>hyper</code> (HTTP/1.1 only), XML from servers is read with <code>quick-xml</code> and the release list with <code>serde_json</code>. The SOCKS5 and HTTP CONNECT proxies are small in-house implementations; TLS uses <code>rustls</code> with the system certificate store.</li>
 <li>The transfer queue streams every file from the source to the target in 128 KiB blocks, so copies between two servers never touch the local disk; it handles parallel and speed limits, retries, resuming and checksums.</li>
 <li>Comparing and synchronising match both folders by name and compare size and modification time; a sync builds a plan first. Keeping a server folder up to date reads the local folder at each check, without file system notifications. Every target path is checked so that nothing is written outside the chosen folder.</li>
 <li>Sites are stored without passwords; saved passwords go to the system keyring or to <code>secrets.vault</code>, encrypted with AES-256-GCM and a key derived from the master password with PBKDF2-HMAC-SHA256.</li>
@@ -214,11 +214,10 @@ hoplix-cli sync -r website sftp://user@example.com/var/www --key id_ed25519 --de
 <p>Hoplix has no telemetry: it connects only to the servers you enter and, for the update check, to GitHub.</p>
 <ul>
 <li><strong>Update check (app only):</strong> once a day and on <em>Check now</em>, an HTTPS request to <code>api.github.com</code> for the list of Hoplix releases; it sends only the installed version in the <code>User-Agent</code>, no identifier or system data. It can be turned off in the settings; <code>hoplix-cli</code> never checks.</li>
-<li><strong>SFTP and SCP:</strong> an encrypted SSH connection to the server you entered; it sends your user name and your password or a key signature (never the key), and folder listings, file contents and, for SCP, shell commands with quoted paths go only through it.</li>
+<li><strong>SFTP:</strong> an encrypted SSH connection to the server you entered; it sends your user name and your password or a key signature (never the key), and folder listings and file contents go only through it.</li>
 <li><strong>Sign-in questions:</strong> your answers go only to the server or jump host that asked and are not stored; the saved password is sent only to an exact <code>Password:</code> prompt, at most once per sign-in attempt.</li>
 <li><strong>WebDAV:</strong> one HTTP request per action to the server you entered; over HTTPS encrypted, over HTTP <strong>unencrypted</strong>, including the password with Basic sign-in. No cookies.</li>
 <li><strong>FTP and FTPS:</strong> FTP sends user name, password, listings and files <strong>unencrypted</strong>; FTPS encrypts all of it with TLS. Checksums are asked from the server and only the checksum comes back.</li>
-<li><strong>S3:</strong> HTTPS requests to your endpoint or <code>s3.&lt;region&gt;.amazonaws.com</code>, signed with AWS Signature Version 4; the access key ID is sent, the secret access key never.</li>
 <li><strong>Proxy:</strong> Hoplix connects only to the proxy, which sees your IP address, the target server and the amount of data; the proxy sign-in is readable, encrypted protocols stay encrypted.</li>
 <li><strong>Jump host:</strong> gets your sign-in for it and sees the target's host name and port, but cannot read your files or your sign-in at the target.</li>
 <li><strong>SSH relay:</strong> ends the encryption itself, gets both passwords and can read the files you transfer; use one only if you trust its operator.</li>
