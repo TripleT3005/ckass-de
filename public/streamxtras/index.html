@@ -98,6 +98,10 @@ A small companion app runs in the system tray, serves the overlays and a setting
 <blockquote>
 <p>Feedback and bug reports are welcome as <a href="https://github.com/TripleT3005/StreamXtras/issues" target="_blank" rel="noopener noreferrer">issues</a>. Not affiliated with or endorsed by Twitch, 7TV, BetterTTV, FrankerFaceZ or Chatterino. Twitch is a trademark of Twitch Interactive, Inc.</p>
 </blockquote>
+<p>
+  <img src="assets/settings-en.png" alt="StreamXtras settings page with the Alert box tab and a follow alert in the live preview" width="49%" loading="lazy" decoding="async">
+  <img src="assets/overlay-example.png" alt="Alert box overlay with a test sub alert and the follower goal overlay on a dark background" width="49%" loading="lazy" decoding="async">
+</p>
 <h3 id="features">Features</h3>
 <ul>
 <li><strong>Chat box</strong> – reads the chat anonymously (no login), shows emotes from Twitch, 7TV, BetterTTV and FrankerFaceZ, highlights announcements, removes messages deleted by moderators and filters bots and words</li>
@@ -204,5 +208,35 @@ A small companion app runs in the system tray, serves the overlays and a setting
 
   <footer><a href="/en/">ckass.de</a> · <a href="https://github.com/TripleT3005/StreamXtras" target="_blank" rel="noopener noreferrer">TripleT3005/StreamXtras</a> · <a href="/imprint/en/">Legal notice</a> · <a href="/privacy/en/">Privacy</a></footer>
 </main>
+<script>
+(function(){
+  var label = document.documentElement.lang === "de" ? "Bild vergrößern" : "Enlarge image";
+  var dialog = document.createElement("dialog"), large = document.createElement("img");
+  dialog.className = "zoom";
+  dialog.appendChild(large);
+  document.body.appendChild(dialog);
+  dialog.addEventListener("click", function(){ dialog.close(); });
+  dialog.addEventListener("close", function(){ large.removeAttribute("src"); });
+  function open(img){
+    large.src = img.currentSrc || img.src;
+    large.alt = img.alt;
+    dialog.setAttribute("aria-label", img.alt || label);
+    (large.decode ? large.decode() : Promise.resolve()).catch(function(){}).then(function(){ if (!dialog.open) dialog.showModal(); });
+  }
+  function prepare(img){
+    if (img.naturalWidth <= img.clientWidth + 1 || img.classList.contains("zoomable")) return;
+    img.classList.add("zoomable");
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.title = label;
+    img.addEventListener("click", function(){ open(img); });
+    img.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); open(img); } });
+  }
+  [].forEach.call(document.querySelectorAll("section img, main > p img"), function(img){
+    if (img.complete) prepare(img); else img.addEventListener("load", function(){ prepare(img); });
+  });
+  addEventListener("resize", function(){ [].forEach.call(document.querySelectorAll("section img, main > p img"), prepare); });
+})();
+</script>
 </body>
 </html>

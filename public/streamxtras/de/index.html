@@ -98,6 +98,10 @@ Eine kleine Begleit-Anwendung läuft im Infobereich (Tray), liefert die Overlays
 <blockquote>
 <p>Rückmeldungen und Fehlerberichte gern als <a href="https://github.com/TripleT3005/StreamXtras/issues" target="_blank" rel="noopener noreferrer">Issue</a>. Keine Verbindung zu Twitch, 7TV, BetterTTV, FrankerFaceZ oder Chatterino und nicht von ihnen unterstützt. Twitch ist eine Marke von Twitch Interactive, Inc.</p>
 </blockquote>
+<p>
+  <img src="../assets/settings-de.png" alt="StreamXtras-Einstellungsseite mit dem Tab Alertbox und einem Follow-Alert in der Live-Vorschau" width="49%" loading="lazy" decoding="async">
+  <img src="../assets/overlay-example.png" alt="Alertbox-Overlay mit einem Test-Abo-Alert und dem Overlay für das Follower-Ziel auf dunklem Hintergrund" width="49%" loading="lazy" decoding="async">
+</p>
 <h3 id="funktionen">Funktionen</h3>
 <ul>
 <li><strong>Chatbox</strong> – liest den Chat anonym (ohne Login), zeigt Emotes von Twitch, 7TV, BetterTTV und FrankerFaceZ, hebt Ankündigungen hervor, entfernt von Moderatoren gelöschte Nachrichten und filtert Bots und Wörter</li>
@@ -204,5 +208,35 @@ Eine kleine Begleit-Anwendung läuft im Infobereich (Tray), liefert die Overlays
 
   <footer><a href="/de/">ckass.de</a> · <a href="https://github.com/TripleT3005/StreamXtras" target="_blank" rel="noopener noreferrer">TripleT3005/StreamXtras</a> · <a href="/imprint/de/">Impressum</a> · <a href="/privacy/de/">Datenschutz</a></footer>
 </main>
+<script>
+(function(){
+  var label = document.documentElement.lang === "de" ? "Bild vergrößern" : "Enlarge image";
+  var dialog = document.createElement("dialog"), large = document.createElement("img");
+  dialog.className = "zoom";
+  dialog.appendChild(large);
+  document.body.appendChild(dialog);
+  dialog.addEventListener("click", function(){ dialog.close(); });
+  dialog.addEventListener("close", function(){ large.removeAttribute("src"); });
+  function open(img){
+    large.src = img.currentSrc || img.src;
+    large.alt = img.alt;
+    dialog.setAttribute("aria-label", img.alt || label);
+    (large.decode ? large.decode() : Promise.resolve()).catch(function(){}).then(function(){ if (!dialog.open) dialog.showModal(); });
+  }
+  function prepare(img){
+    if (img.naturalWidth <= img.clientWidth + 1 || img.classList.contains("zoomable")) return;
+    img.classList.add("zoomable");
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.title = label;
+    img.addEventListener("click", function(){ open(img); });
+    img.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); open(img); } });
+  }
+  [].forEach.call(document.querySelectorAll("section img, main > p img"), function(img){
+    if (img.complete) prepare(img); else img.addEventListener("load", function(){ prepare(img); });
+  });
+  addEventListener("resize", function(){ [].forEach.call(document.querySelectorAll("section img, main > p img"), prepare); });
+})();
+</script>
 </body>
 </html>
