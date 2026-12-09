@@ -6,5 +6,5 @@
   { "repo": "TripleT3005/Synopio", "slug": "synopio", "branch": "main", "download": true, "changelog": "CHANGELOG.md" },
   { "repo": "TripleT3005/UrlBridge", "slug": "urlbridge", "branch": "main", "download": true, "changelog": "CHANGELOG.md" },
   { "repo": "TripleT3005/Hoplix", "slug": "hoplix", "branch": "main", "download": true, "changelog": "CHANGELOG.md" },
-  { "repo": "TripleT3005/Problemon", "slug": "problemon", "branch": "main", "download": false, "changelog": "CHANGELOG.md" }
+  { "repo": "TripleT3005/Problemon", "slug": "problemon", "branch": "main", "download": true, "changelog": "CHANGELOG.md" }
 ]
