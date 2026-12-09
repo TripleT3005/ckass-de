@@ -46,11 +46,15 @@ Every page points to its own address as `canonical` and carries Open Graph tags 
 
 The site logo lives in [`assets/icons/icon.svg`](assets/icons) as the only source; ICO and PNG in all common sizes are generated from it with [`render-icons.mjs`](https://github.com/TripleT3005/TripleT3005/blob/main/scripts/render-icons.mjs) (`node render-icons.mjs assets/icons`). `sync.mjs` copies `favicon.svg`, `favicon.ico` and `icon.png` (preview image for link previews) from it into `public/`, and `check.mjs` reports copies that differ. Project pages show the repository's `assets/icons/icon-256.png` in link previews if it exists.
 
+#### Deploy
+
+On every push to `main`, [`deploy.yml`](.github/workflows/deploy.yml) uploads `public/` to the web server via SFTP. It also removes the files that were deleted from `public/` since the last successful deploy, and the folders this leaves empty. For that, [`scripts/deploy/removals.mjs`](scripts/deploy/removals.mjs) compares `public/` in the commit of the last successful deploy run with the current commit. The first deploy removes nothing.
+
 ### Privacy
 
 The site is fully static (HTML, CSS and a little JavaScript) with no external resources, cookies or tracking. It uses the device's system font.
 
-Visitors' browsers only load files from ckass.de itself; nothing else is requested and nothing is sent beyond the normal page requests. The language redirect reads the `Accept-Language` header and stores nothing. Only the sync workflow contacts GitHub, on GitHub's own runners, to read the READMEs and images of the projects.
+Visitors' browsers only load files from ckass.de itself; nothing else is requested and nothing is sent beyond the normal page requests. The language redirect reads the `Accept-Language` header and stores nothing. Only the workflows contact GitHub, on GitHub's own runners: the sync workflow reads the READMEs and images of the projects, the deploy workflow the commit of its last successful run.
 
 ### Building
 
@@ -104,11 +108,15 @@ Jede Seite verweist per `canonical` auf ihre eigene Adresse und trägt Open-Grap
 
 Das Logo der Website liegt als einzige Quelle in [`assets/icons/icon.svg`](assets/icons); ICO und PNG in allen gängigen Größen entstehen daraus mit [`render-icons.mjs`](https://github.com/TripleT3005/TripleT3005/blob/main/scripts/render-icons.mjs) (`node render-icons.mjs assets/icons`). `sync.mjs` kopiert daraus `favicon.svg`, `favicon.ico` und `icon.png` (Vorschaubild für Linkvorschauen) nach `public/`, `check.mjs` meldet abweichende Kopien. Projektseiten zeigen in Linkvorschauen `assets/icons/icon-256.png` des jeweiligen Repos, sofern es die Datei gibt.
 
+#### Deploy
+
+Bei jedem Push auf `main` lädt [`deploy.yml`](.github/workflows/deploy.yml) `public/` per SFTP auf den Webserver. Dabei entfernt er die Dateien, die seit dem letzten erfolgreichen Deploy aus `public/` gelöscht wurden, und die Ordner, die dadurch leer werden. Dazu vergleicht [`scripts/deploy/removals.mjs`](scripts/deploy/removals.mjs) `public/` im Commit des letzten erfolgreichen Deploy-Laufs mit dem aktuellen Commit. Der erste Deploy entfernt nichts.
+
 ### Datenschutz
 
 Die Seite ist rein statisch (HTML, CSS und ein wenig JavaScript) und kommt ohne externe Ressourcen, Cookies und Tracking aus. Verwendet wird die Systemschrift des Geräts.
 
-Browser von Besuchern laden nur Dateien von ckass.de selbst; nichts anderes wird abgerufen, und über die normalen Seitenabrufe hinaus wird nichts gesendet. Die Sprachweiterleitung liest den `Accept-Language`-Header und speichert nichts. Nur der Sync-Workflow greift auf GitHub zu, auf GitHubs eigenen Runnern, um READMEs und Bilder der Projekte zu lesen.
+Browser von Besuchern laden nur Dateien von ckass.de selbst; nichts anderes wird abgerufen, und über die normalen Seitenabrufe hinaus wird nichts gesendet. Die Sprachweiterleitung liest den `Accept-Language`-Header und speichert nichts. Nur die Workflows greifen auf GitHub zu, auf GitHubs eigenen Runnern: Der Sync-Workflow liest READMEs und Bilder der Projekte, der Deploy-Workflow den Commit seines letzten erfolgreichen Laufs.
 
 ### Bauen
 
