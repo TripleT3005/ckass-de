@@ -17,7 +17,13 @@ const IMAGE_TYPES = {
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 export const PREVIEW_IMAGE = "assets/icons/icon-256.png";
 const SAFE_SEGMENT = /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
-const UNSAFE_SVG = /<script|<foreignObject|<!ENTITY|<!DOCTYPE|\son[a-z]+\s*=|javascript:|(?:xlink:)?href\s*=\s*["']?\s*(?!#)|url\(\s*["']?\s*(?!#)|@import/i;
+// Only references to a fragment (#id) in the same file pass, quoted or not. The unquoted case also excludes spaces,
+// so that backtracking over the spaces in front of a quote cannot make a quoted fragment look unquoted.
+const NOT_A_FRAGMENT = String.raw`(?:"(?!#)|'(?!#)|(?![\s"'#]))`;
+const UNSAFE_SVG = new RegExp(
+  String.raw`<script|<foreignObject|<!ENTITY|<!DOCTYPE|\son[a-z]+\s*=|javascript:|(?:xlink:)?href\s*=\s*${NOT_A_FRAGMENT}|url\(\s*${NOT_A_FRAGMENT}|@import`,
+  "i",
+);
 
 function isSvg(text) {
   let rest = text.trimStart();
