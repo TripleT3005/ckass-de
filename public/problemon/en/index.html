@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- Generated from README.md of TripleT3005/Problemon by scripts/project-pages -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Problemon for Zabbix · Problemon is a browser extension for Chrome and Edge that shows the current problems of your self-hosted Zabbix 8.0 in the toolbar.">
+<title>Problemon for Zabbix</title>
+<link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ckass.de/problemon/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ckass.de">
+<meta property="og:title" content="Problemon for Zabbix">
+<meta property="og:description" content="Problemon for Zabbix · Problemon is a browser extension for Chrome and Edge that shows the current problems of your self-hosted Zabbix 8.0 in the toolbar.">
+<meta property="og:url" content="https://ckass.de/problemon/en/">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Problemon for Zabbix","description":"Problemon is a browser extension for Chrome and Edge that shows the current problems of your self-hosted Zabbix 8.0 in the toolbar.","url":"https://ckass.de/problemon/en/","inLanguage":"en","author":{"@type":"Person","@id":"https://ckass.de/#author","name":"Christoph Kaß","alternateName":["TripleT3005","ckass"],"jobTitle":"IT-Systemadministrator","url":"https://ckass.de/","sameAs":["https://github.com/TripleT3005","https://www.twitch.tv/TripleT3005"]},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"downloadUrl":"https://github.com/TripleT3005/Problemon/releases/latest","sameAs":"https://github.com/TripleT3005/Problemon"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ckass","item":"https://ckass.de/en/"},{"@type":"ListItem","position":2,"name":"Problemon for Zabbix","item":"https://ckass.de/problemon/en/"}]}]}</script>
+<link rel="alternate" hreflang="en" href="https://ckass.de/problemon/en/">
+<link rel="alternate" hreflang="de" href="https://ckass.de/problemon/de/">
+<link rel="alternate" hreflang="x-default" href="https://ckass.de/problemon/">
+<style>
+:root{--bg:#F3F4F1;--ink:#1B2B23;--muted:#5C6B63;--accent:#2F6B4E;--line:#D9DDD8;--code:#E6E9E4;color-scheme:light;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#111614;--ink:#E5EAE6;--muted:#8A9A91;--accent:#86BC9C;--line:#26302B;--code:#1B2320;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI Variable","Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:3rem 1.5rem calc(3rem + env(safe-area-inset-bottom,0px))}
+header{display:flex;align-items:center;gap:1rem}
+header img{width:4rem;height:4rem}
+h1{margin:0;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.1;letter-spacing:-.02em;font-weight:600;min-width:0;overflow-wrap:break-word;hyphens:auto}
+h2{margin:3rem 0 .5rem;font-size:1.5rem;letter-spacing:-.01em}
+h3{margin:1.75rem 0 .25rem;font-size:1.1rem}
+h4,h5,h6{margin:1.25rem 0 .25rem;font-size:1rem}
+p,ul,ol{margin:.5rem 0}
+ul,ol{padding-left:1.25rem}
+li{margin:.25rem 0}
+li>ul,li>ol{margin:.25rem 0}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+code{font-family:ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,monospace;font-size:.875em;background:var(--code);padding:.1em .35em;border-radius:.3rem;overflow-wrap:anywhere}
+pre{margin:.75rem 0;padding:.75rem 1rem;background:var(--code);border-radius:.5rem;overflow-x:auto;line-height:1.45}
+pre code{padding:0;background:none;overflow-wrap:normal}
+blockquote{margin:1rem 0;padding:0 0 0 1rem;border-left:3px solid var(--line);color:var(--muted)}
+.table{margin:.75rem 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:.4rem .75rem .4rem 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600}
+img{max-width:100%;height:auto}
+p>img{border-radius:.5rem;vertical-align:top}
+@media (max-width:40rem){p>img[width$="%"]{display:block;width:100%;margin:.75rem 0}}
+.lang{margin-top:1rem;color:var(--muted)}
+.switch{margin-left:auto;align-self:flex-start}
+.switch{display:flex;gap:.25rem}
+.switch a{display:flex;padding:.35rem;border:1px solid transparent;border-radius:.4rem;opacity:.45;transition:opacity .2s,border-color .2s}
+.switch a:hover{opacity:.8}
+.switch a[aria-current="page"]{opacity:1;border-color:var(--line)}
+.switch a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.switch svg{display:block;width:1.75rem;height:1.15rem;border-radius:.15rem}
+@media (prefers-reduced-motion:reduce){.switch a{transition:none}}
+section+section{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0}
+.links a{padding:.6rem 1.4rem;border:1px solid var(--muted);border-radius:999px;color:var(--ink);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.links a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+img.zoomable{cursor:zoom-in}
+img.zoomable:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+dialog.zoom{max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible}
+dialog.zoom::backdrop{background:rgb(0 0 0 / .85)}
+dialog.zoom[open]{animation:zoom-in .15s ease-out}
+dialog.zoom img{display:block;max-width:96vw;max-height:96vh;width:auto;height:auto;border-radius:.5rem;cursor:zoom-out}
+@keyframes zoom-in{from{opacity:0;transform:scale(.96)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.links a,.switch a{transition:none}dialog.zoom[open]{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../assets/icons/icon.svg" alt="" width="64" height="64">
+    <h1 id="-problemon-for-zabbix">Problemon for Zabbix</h1>
+    <nav class="switch" aria-label="Language / Sprache">
+      <a href="../en/" hreflang="en" lang="en" aria-current="page" aria-label="English" title="English"><svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><clipPath id="flag-en-gb"><path d="M0 0L60 40H0z"/></clipPath><clipPath id="flag-en-us"><path d="M0 0H60V40z"/></clipPath><clipPath id="flag-gb-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#flag-en-gb)"><svg width="60" height="40" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30m0-30L0 30"/><path stroke="#C8102E" stroke-width="4" clip-path="url(#flag-gb-t)" d="M0 0l60 30m0-30L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/></svg></g><g clip-path="url(#flag-en-us)"><path fill="#fff" d="M0 0h60v40H0z"/><path stroke="#B22234" stroke-width="3.08" d="M0 1.54h60M0 7.69h60M0 13.85h60M0 20h60M0 26.15h60M0 32.31h60M0 38.46h60"/><path fill="#3C3B6E" d="M0 0h24v21.5H0z"/><path fill="#fff" d="M3.00 0.80L3.38 1.97L4.62 1.97L3.62 2.70L4.00 3.88L3.00 3.15L2.00 3.88L2.38 2.70L1.38 1.97L2.62 1.97zM8.00 0.80L8.38 1.97L9.62 1.97L8.62 2.70L9.00 3.88L8.00 3.15L7.00 3.88L7.38 2.70L6.38 1.97L7.62 1.97zM13.00 0.80L13.38 1.97L14.62 1.97L13.62 2.70L14.00 3.88L13.00 3.15L12.00 3.88L12.38 2.70L11.38 1.97L12.62 1.97zM18.00 0.80L18.38 1.97L19.62 1.97L18.62 2.70L19.00 3.88L18.00 3.15L17.00 3.88L17.38 2.70L16.38 1.97L17.62 1.97zM5.50 4.80L5.88 5.97L7.12 5.97L6.12 6.70L6.50 7.88L5.50 7.15L4.50 7.88L4.88 6.70L3.88 5.97L5.12 5.97zM10.50 4.80L10.88 5.97L12.12 5.97L11.12 6.70L11.50 7.88L10.50 7.15L9.50 7.88L9.88 6.70L8.88 5.97L10.12 5.97zM15.50 4.80L15.88 5.97L17.12 5.97L16.12 6.70L16.50 7.88L15.50 7.15L14.50 7.88L14.88 6.70L13.88 5.97L15.12 5.97zM20.50 4.80L20.88 5.97L22.12 5.97L21.12 6.70L21.50 7.88L20.50 7.15L19.50 7.88L19.88 6.70L18.88 5.97L20.12 5.97zM13.00 8.80L13.38 9.97L14.62 9.97L13.62 10.70L14.00 11.88L13.00 11.15L12.00 11.88L12.38 10.70L11.38 9.97L12.62 9.97zM18.00 8.80L18.38 9.97L19.62 9.97L18.62 10.70L19.00 11.88L18.00 11.15L17.00 11.88L17.38 10.70L16.38 9.97L17.62 9.97zM20.50 12.80L20.88 13.97L22.12 13.97L21.12 14.70L21.50 15.88L20.50 15.15L19.50 15.88L19.88 14.70L18.88 13.97L20.12 13.97zM18.00 16.80L18.38 17.97L19.62 17.97L18.62 18.70L19.00 19.88L18.00 19.15L17.00 19.88L17.38 18.70L16.38 17.97L17.62 17.97z"/></g><path stroke="#fff" stroke-width="1.2" d="M0 0L60 40"/></svg></a>
+      <a href="../de/" hreflang="de" lang="de" aria-label="Deutsch" title="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><path fill="#000" d="M0 0h5v1H0z"/><path fill="#D00" d="M0 1h5v1H0z"/><path fill="#FFCE00" d="M0 2h5v1H0z"/></svg></a>
+    </nav>
+  </header>
+
+<section id="english">
+<p>Problemon is a browser extension for Chrome and Edge that shows the current problems of your self-hosted <a href="https://www.zabbix.com" target="_blank" rel="noopener noreferrer">Zabbix</a> 8.0 in the toolbar. The icon shows the number of problems in the colour of the most severe one, the popup lists them like the problem view of Zabbix, and new problems can show a desktop notification.</p>
+<div class="links">
+  <a href="https://github.com/TripleT3005/Problemon/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+  <a href="https://github.com/TripleT3005/Problemon/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+  <a href="https://github.com/TripleT3005/Problemon" target="_blank" rel="noopener noreferrer">Source code</a>
+  <a href="https://github.com/TripleT3005/Problemon/issues" target="_blank" rel="noopener noreferrer">Support</a>
+</div>
+<blockquote>
+<p><strong>Work in progress:</strong> Problemon is at an early stage of development. Features and settings may still change.</p>
+</blockquote>
+<blockquote>
+<p>Feedback and bug reports are welcome as <a href="https://github.com/TripleT3005/Problemon/issues" target="_blank" rel="noopener noreferrer">issues</a>. Zabbix is a registered trademark of Zabbix LLC. Problemon is not affiliated with or endorsed by Zabbix LLC.</p>
+</blockquote>
+<p>
+  <img src="../assets/screenshot-light.png" alt="Problemon popup in light mode with severity tiles and a list of nine problems of test hosts from different host groups" width="49%" loading="lazy" decoding="async">
+  <img src="../assets/screenshot-dark.png" alt="Problemon popup in dark mode with severity tiles and a list of nine problems of test hosts from different host groups" width="49%" loading="lazy" decoding="async">
+</p>
+<h3 id="features">Features</h3>
+<ul>
+<li>Number of problems on the icon, in the colour of the most severe problem; <code>?</code> until Problemon is set up and <code>!</code> if Zabbix cannot be reached</li>
+<li>Popup with tiles per severity (click to filter), a search and the problems with time, host, operational data, duration and acknowledgement status</li>
+<li>Links to the event, to the problems of a host and to the problem view in Zabbix</li>
+<li>The same problems as the problem view of Zabbix 8.0: without problems of disabled hosts and triggers, without problems hidden by dependencies and, if you want, without suppressed problems and symptoms</li>
+<li>Filters for severities, acknowledgement status and host groups, including nested groups</li>
+<li>Desktop notifications for new problems from a chosen severity</li>
+<li>Severity names and colours from your Zabbix, light and dark mode in the colours of the Zabbix themes, English and German</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<ul>
+<li><strong>Chrome:</strong> Chrome Web Store (coming soon)</li>
+<li><strong>Edge:</strong> Edge Add-ons (coming soon)</li>
+</ul>
+<p>Requires Chrome or Edge 123 or later.</p>
+<p>Manual install from ZIP:</p>
+<ol>
+<li>Download the latest ZIP from <a href="https://github.com/TripleT3005/Problemon/releases" target="_blank" rel="noopener noreferrer">Releases</a> and extract it to a folder that stays in place, because the browser loads the extension from there</li>
+<li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>)</li>
+<li>Enable &quot;Developer mode&quot;</li>
+<li>Click &quot;Load unpacked&quot; and select the extracted folder</li>
+</ol>
+<p>Versions 0.x are published as pre-releases. Changes are listed in the <a href="https://github.com/TripleT3005/Problemon/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">changelog</a>.</p>
+<h3 id="usage">Usage</h3>
+<p>After the installation the settings open. Enter the address you open Zabbix with, for example <code>https://zabbix.example.com</code> or <code>http://zabbix.example.com:8080/zabbix</code>, and an API token. You create the token in Zabbix under <em>User settings → API tokens</em>; the user of the token needs read access to the hosts whose problems you want to see. When you click <em>Save and connect</em>, the browser asks for access to the address of your Zabbix server. Problemon only works with this permission.</p>
+<p>The settings are saved automatically:</p>
+<div class="table"><table>
+<thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Severities</td><td>Which severities are shown and counted</td></tr>
+<tr><td>Acknowledgement status</td><td>Only unacknowledged (default), only acknowledged or all problems</td></tr>
+<tr><td>Show suppressed problems</td><td>Also problems of hosts in maintenance</td></tr>
+<tr><td>Show symptoms</td><td>Also problems that Zabbix marked as symptoms of a cause</td></tr>
+<tr><td>Host groups</td><td><em>Show</em> limits the problems to the marked groups, <em>Hide</em> always leaves groups out; nested groups follow their parent group, as in Zabbix</td></tr>
+<tr><td>Check every</td><td>30 seconds to 15 minutes</td></tr>
+<tr><td>Number on the icon</td><td>All or only unacknowledged problems, from a chosen severity (default: all)</td></tr>
+<tr><td>Desktop notification</td><td>Off until you switch it on; the browser then asks for permission. For new problems from the chosen severity, a click opens the event in Zabbix. <em>Send test notification</em> shows whether your system displays them</td></tr>
+<tr><td>Theme and language</td><td>Automatic follows the browser</td></tr>
+</tbody>
+</table></div>
+<p>The operating system can still hold notifications back, for example with Do not disturb or with its notification settings for Chrome or Edge, in companies also through a policy. Problemon cannot detect this; the test notification shows whether they get through. If a policy blocks the permission itself, Problemon works without notifications.</p>
+<p>Click the icon to open the popup. A click on a severity tile shows only the problems of this severity, a click on a problem opens the event, a click on a host its problems in Zabbix.</p>
+<h3 id="how-it-works">How it works</h3>
+<p>Problemon is a Manifest V3 extension without libraries. A service worker asks the <a href="https://www.zabbix.com/documentation/8.0/en/manual/api" target="_blank" rel="noopener noreferrer">Zabbix API</a> at the chosen interval with the same parameters the problem view of Zabbix 8.0 uses (<code>problem.get</code> and <code>trigger.get</code>), keeps the result for the popup and updates the icon. The popup and the settings page only read this result; the popup asks for a new check when it opens.</p>
+<p>The texts are in <a href="https://github.com/TripleT3005/Problemon/tree/main/extension/lang" target="_blank" rel="noopener noreferrer"><code>extension/lang</code></a> as <code>key = text</code> files, so that anyone can translate them; see <a href="https://github.com/TripleT3005/Problemon/blob/main/LANGUAGES.md" target="_blank" rel="noopener noreferrer">LANGUAGES.md</a>.</p>
+<h3 id="privacy">Privacy</h3>
+<p>Problemon only connects to the Zabbix server you enter, and only after you have allowed the browser to access its address. It sends JSON-RPC requests to <code>api_jsonrpc.php</code> with your API token in the <code>Authorization</code> header and without cookies:</p>
+<ul>
+<li><code>apiinfo.version</code> when you connect, to show the version</li>
+<li><code>settings.get</code> for the names and colours of the severities</li>
+<li><code>hostgroup.get</code> for the list of host groups and the group filter, <code>host.get</code> if you hide host groups</li>
+<li><code>problem.get</code> and <code>trigger.get</code> for the problems</li>
+</ul>
+<p>With an <code>https</code> address the requests are encrypted; with <code>http</code> the token travels through the network in plain text, which the settings point out below the address, so use <code>http</code> only in a network you trust. Problemon does not follow redirects, so that the token only goes to the address you entered.</p>
+<p>The address, the token and the settings are stored in the local storage of the extension in your browser profile and are not synced. The problems are kept in the session storage of the browser until it is closed. There are no other network accesses, no telemetry and no update check; updates come through the browser's extension store.</p>
+<p>Permissions: <code>storage</code> for the settings and the last result, <code>alarms</code> for the regular check, <code>notifications</code> for the desktop notifications, requested only when you switch them on, and access to the address of your Zabbix server, which the browser asks for when you connect.</p>
+<h3 id="license">License</h3>
+<p><a href="https://github.com/TripleT3005/Problemon/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></p>
+<p>The extension contains no third-party code; TypeScript (build), Biome (formatting and lint) and Playwright (end-to-end tests) are only used during development, and no package from <code>node_modules</code> is shipped.</p>
+<p>Zabbix is a registered trademark of Zabbix LLC. Problemon is not affiliated with or endorsed by Zabbix LLC.</p>
+</section>
+
+  <footer><a href="/en/">ckass.de</a> · <a href="https://github.com/TripleT3005/Problemon" target="_blank" rel="noopener noreferrer">TripleT3005/Problemon</a> · <a href="/imprint/en/">Legal notice</a> · <a href="/privacy/en/">Privacy</a></footer>
+</main>
+<script>
+(function(){
+  var label = document.documentElement.lang === "de" ? "Bild vergrößern" : "Enlarge image";
+  var dialog = document.createElement("dialog"), large = document.createElement("img");
+  dialog.className = "zoom";
+  dialog.appendChild(large);
+  document.body.appendChild(dialog);
+  dialog.addEventListener("click", function(){ dialog.close(); });
+  dialog.addEventListener("close", function(){ large.removeAttribute("src"); });
+  function open(img){
+    large.src = img.currentSrc || img.src;
+    large.alt = img.alt;
+    dialog.setAttribute("aria-label", img.alt || label);
+    (large.decode ? large.decode() : Promise.resolve()).catch(function(){}).then(function(){ if (!dialog.open) dialog.showModal(); });
+  }
+  function prepare(img){
+    if (img.naturalWidth <= img.clientWidth + 1 || img.classList.contains("zoomable")) return;
+    img.classList.add("zoomable");
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.title = label;
+    img.addEventListener("click", function(){ open(img); });
+    img.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); open(img); } });
+  }
+  [].forEach.call(document.querySelectorAll("section img, main > p img"), function(img){
+    if (img.complete) prepare(img); else img.addEventListener("load", function(){ prepare(img); });
+  });
+  addEventListener("resize", function(){ [].forEach.call(document.querySelectorAll("section img, main > p img"), prepare); });
+})();
+</script>
+</body>
+</html>
