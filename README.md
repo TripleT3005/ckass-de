@@ -40,7 +40,7 @@ Pull requests opened by a workflow with the `GITHUB_TOKEN` do not start other wo
 
 #### Search engines and link previews
 
-Every page points to its own address as `canonical` and carries Open Graph tags for link previews. Structured data (JSON-LD per schema.org) describes the home page as a `WebSite` with its author and every project page as a free `SoftwareApplication` with breadcrumbs; `check.mjs` verifies that it is valid JSON. After generating, `sync.mjs` writes `public/sitemap.xml` with every page that is its own `canonical` and has no `noindex`; `robots.txt` points to it, and `check.mjs` reports an outdated sitemap as an error.
+Every page points to its own address as `canonical` and carries Open Graph tags for link previews. Structured data (JSON-LD per schema.org) describes the home page as a `WebSite` with its author and every project page as a free `SoftwareApplication` with breadcrumbs; `check.mjs` verifies that it is valid JSON. After generating, `sync.mjs` writes `public/sitemap.xml` with every page that is its own `canonical` and has no `noindex`, and `public/robots.txt`, which points to it; `check.mjs` reports an outdated sitemap or `robots.txt` as an error. The site address is kept only as `homepage` in [`package.json`](package.json); the generator, `robots.txt` and the tests derive it from there. The links to GitHub, Twitch and Discord are kept once in `page.mjs` and filled into the home page template.
 
 #### Logo
 
@@ -98,7 +98,7 @@ Pull Requests, die ein Workflow mit dem `GITHUB_TOKEN` öffnet, starten keine we
 
 #### Suchmaschinen und Linkvorschauen
 
-Jede Seite verweist per `canonical` auf ihre eigene Adresse und trägt Open-Graph-Angaben für Linkvorschauen. Strukturierte Daten (JSON-LD nach schema.org) beschreiben die Startseite als `WebSite` mit Autor und jede Projektseite als kostenlose `SoftwareApplication` mit Brotkrumen-Navigation; `check.mjs` prüft, dass sie gültiges JSON sind. Nach dem Erzeugen schreibt `sync.mjs` die `public/sitemap.xml` mit allen Seiten, die auf sich selbst als `canonical` zeigen und kein `noindex` haben; `robots.txt` verweist darauf, und `check.mjs` meldet eine veraltete Sitemap als Fehler.
+Jede Seite verweist per `canonical` auf ihre eigene Adresse und trägt Open-Graph-Angaben für Linkvorschauen. Strukturierte Daten (JSON-LD nach schema.org) beschreiben die Startseite als `WebSite` mit Autor und jede Projektseite als kostenlose `SoftwareApplication` mit Brotkrumen-Navigation; `check.mjs` prüft, dass sie gültiges JSON sind. Nach dem Erzeugen schreibt `sync.mjs` die `public/sitemap.xml` mit allen Seiten, die auf sich selbst als `canonical` zeigen und kein `noindex` haben, und die `public/robots.txt`, die darauf verweist; `check.mjs` meldet eine veraltete Sitemap oder `robots.txt` als Fehler. Die Adresse der Website steht nur als `homepage` in [`package.json`](package.json); Generator, `robots.txt` und Tests leiten sie daraus ab. Die Links zu GitHub, Twitch und Discord stehen einmal in `page.mjs` und werden in die Vorlage der Startseite eingesetzt.
 
 #### Logo
 

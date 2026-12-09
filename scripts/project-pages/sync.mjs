@@ -13,10 +13,11 @@ import {
   redirectRules,
   renderLegalPage,
   SITE,
+  SOCIAL_LINKS,
   SUPPORTED_LANGUAGES,
   SWITCH_STYLE,
 } from "./page.mjs";
-import { buildSitemap } from "./sitemap.mjs";
+import { buildRobots, buildSitemap } from "./sitemap.mjs";
 import { githubSource, localSource } from "./source.mjs";
 
 // Configuration
@@ -165,6 +166,9 @@ export function renderHome(template, results, lang, canonical) {
     .replaceAll("{{lang}}", lang)
     .replace("{{description}}", escapeAttr(description))
     .replace("{{about}}", homeAbout(lang))
+    .replace("{{github}}", escapeAttr(SOCIAL_LINKS.github))
+    .replace("{{twitch}}", escapeAttr(SOCIAL_LINKS.twitch))
+    .replace("{{discord}}", escapeAttr(SOCIAL_LINKS.discord))
     .replace("{{legal}}", legalLinks(lang))
     .replace("{{head}}", links.join(""))
     .replace("{{switchStyle}}", SWITCH_STYLE)
@@ -308,6 +312,7 @@ function main() {
   writeLegal();
   for (const [source, target] of SITE_ICONS) fs.copyFileSync(path.join(ICON_DIRECTORY, source), path.join(PUBLIC, target));
   fs.writeFileSync(path.join(PUBLIC, "sitemap.xml"), buildSitemap(PUBLIC));
+  fs.writeFileSync(path.join(PUBLIC, "robots.txt"), buildRobots());
   if (args.summary) fs.writeFileSync(args.summary, summary(results));
 }
 
