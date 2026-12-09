@@ -359,6 +359,32 @@ test("images must be safe files of the declared type", () => {
   assert.match(checkImage("a.exe", PNG), /unsupported/);
 });
 
+test("SVG references to a fragment in the same file pass, quoted or not", () => {
+  const svg = (body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${body}</svg>`);
+  const fragments = [
+    '<use href="#a"/>',
+    "<use xlink:href='#a'/>",
+    '<use href = "#a"/>',
+    "<rect fill=\"url('#g')\"/>",
+    "<rect style='fill:url(\"#g\")'/>",
+    '<rect fill="url(#g)"/>',
+    "<rect fill=\"url( '#g' )\"/>",
+  ];
+  for (const body of fragments) assert.equal(checkImage("a.svg", svg(body)), null, body);
+  const external = [
+    '<image href="https://x/y.png"/>',
+    "<image xlink:href='data:image/png;base64,AA'/>",
+    '<use href="other.svg#a"/>',
+    '<use href=" #a"/>',
+    "<use href = x.svg/>",
+    "<rect fill=\"url('https://x/y.png')\"/>",
+    '<rect fill="url(x.svg#g)"/>',
+    '<rect fill="url( x.svg)"/>',
+    '<rect fill="url(&quot;#g&quot;)"/>',
+  ];
+  for (const body of external) assert.match(checkImage("a.svg", svg(body)) ?? "", /external references/, body);
+});
+
 test("project list on the home page links to the page in the same language", () => {
   const html = "<ul>\n    <li>old</li>\n    <!-- generated:projects -->\n    <li>stale</li>\n    <!-- /generated:projects -->\n</ul>";
   const results = [
