@@ -1,6 +1,7 @@
 {
   "name": "ckass-de",
   "private": true,
+  "homepage": "https://ckass.de",
   "type": "module",
   "scripts": {
     "check": "biome ci --error-on-warnings",

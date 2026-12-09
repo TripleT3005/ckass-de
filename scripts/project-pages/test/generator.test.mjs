@@ -3,13 +3,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { checkSite, checkSiteIcons, checkSitemap } from "../check.mjs";
+import { checkRobots, checkSite, checkSiteIcons, checkSitemap } from "../check.mjs";
 import { checkImage, generateProject } from "../generate.mjs";
 import { decodeEntities, renderHtml, stripTags } from "../html.mjs";
 import { parseBlocks, renderBlocks, renderInline } from "../markdown.mjs";
-import { acceptLanguagePattern, ZOOM_SCRIPT } from "../page.mjs";
+import { acceptLanguagePattern, SITE, SITE_NAME, SOCIAL_LINKS, ZOOM_SCRIPT } from "../page.mjs";
 import { codeBlockLines, findSkippedLines, githubSlug, headingIds } from "../readme.mjs";
-import { buildSitemap } from "../sitemap.mjs";
+import { buildRobots, buildSitemap } from "../sitemap.mjs";
 import {
   homeAbout,
   homeDescription,
@@ -25,6 +25,12 @@ import {
 
 // Helpers
 
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+}
+
+const SITE_PATTERN = escapeRegExp(SITE);
+const SITE_NAME_PATTERN = escapeRegExp(SITE_NAME);
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
 const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1"/></svg>');
 
@@ -211,7 +217,7 @@ test("generates one page per language with rewritten links and skipped sections 
     );
     assert.match(html, /href="https:\/\/github.com\/owner\/demo\/releases\/latest"[^>]*>Download</);
     assert.match(html, /href="https:\/\/github.com\/owner\/demo\/blob\/main\/app\/CHANGELOG.md"[^>]*>Changelog</);
-    assert.match(html, /<link rel="alternate" hreflang="de" href="https:\/\/ckass.de\/demo\/de\/">/);
+    assert.match(html, new RegExp(`<link rel="alternate" hreflang="de" href="${SITE_PATTERN}/demo/de/">`));
     assert.match(html, /<img src="..\/assets\/logo.svg" alt="" width="64" height="64">/);
   }
   assert.ok(en.includes(ZOOM_SCRIPT));
@@ -239,12 +245,12 @@ test("generates one page per language with rewritten links and skipped sections 
   assert.match(de, /href="https:\/\/github.com\/owner\/demo\/blob\/main\/README.md#bauen"/);
   assert.doesNotMatch(de, /Demo is a tool/);
   const fallback = files.get("index.html");
-  assert.match(fallback, /<link rel="canonical" href="https:\/\/ckass.de\/demo\/en\/">/);
+  assert.match(fallback, new RegExp(`<link rel="canonical" href="${SITE_PATTERN}/demo/en/">`));
   assert.match(fallback, /<a href="de\/" hreflang="de"/);
   assert.match(fallback, /<img src="assets\/a.png"/);
   assert.match(files.get(".htaccess"), /RewriteRule \^\(index\\.html\)\?\$ \/demo\/de\/ \[R=302,L,E=LANGUAGE_REDIRECT:1\]/);
-  assert.match(en, /<footer><a href="\/en\/">ckass.de<\/a>/);
-  assert.match(de, /<footer><a href="\/de\/">ckass.de<\/a>/);
+  assert.match(en, new RegExp(`<footer><a href="/en/">${SITE_NAME_PATTERN}</a>`));
+  assert.match(de, new RegExp(`<footer><a href="/de/">${SITE_NAME_PATTERN}</a>`));
 });
 
 test("a README with one language becomes a single page", () => {
@@ -266,21 +272,21 @@ test("project pages describe the project as free software with breadcrumbs", () 
   assert.equal(app["@type"], "SoftwareApplication");
   assert.equal(app.name, "Demo");
   assert.equal(app.description, "Demo ist ein Werkzeug.");
-  assert.equal(app.url, "https://ckass.de/demo/de/");
+  assert.equal(app.url, `${SITE}/demo/de/`);
   assert.equal(app.inLanguage, "de");
   assert.equal(app.downloadUrl, "https://github.com/owner/demo/releases/latest");
   assert.equal(app.sameAs, "https://github.com/owner/demo");
   assert.deepEqual(app.offers, { "@type": "Offer", price: "0", priceCurrency: "EUR" });
   assert.deepEqual(
     breadcrumbs.itemListElement.map((i) => i.item),
-    ["https://ckass.de/de/", "https://ckass.de/demo/de/"],
+    [`${SITE}/de/`, `${SITE}/demo/de/`],
   );
   const single = generateProject({ ...PROJECT, download: false }, memorySource({ ...demoFiles(), "README.md": "# Demo\n\nDemo is a tool.\n" })).files.get(
     "index.html",
   );
   const [singleApp, singleCrumbs] = structuredData(single)[0]["@graph"];
   assert.equal(singleApp.downloadUrl, undefined);
-  assert.equal(singleCrumbs.itemListElement[0].item, "https://ckass.de/");
+  assert.equal(singleCrumbs.itemListElement[0].item, `${SITE}/`);
 });
 
 test("an SVG logo is announced as SVG icon whatever the case of its extension", () => {
@@ -399,21 +405,32 @@ test("home pages get the language, flags and alternates", () => {
   const results = [{ project: { slug: "demo" }, title: "Demo", logo: null, languages: ["en", "de"] }];
   const de = renderHome(template, results, "de", "/de/");
   assert.match(de, /<html lang="de">/);
-  assert.match(de, /<link rel="canonical" href="https:\/\/ckass.de\/de\/">/);
-  assert.match(de, /<meta property="og:url" content="https:\/\/ckass.de\/de\/">/);
+  assert.match(de, new RegExp(`<link rel="canonical" href="${SITE_PATTERN}/de/">`));
+  assert.match(de, new RegExp(`<meta property="og:url" content="${SITE_PATTERN}/de/">`));
+  assert.match(de, new RegExp(`<meta property="og:site_name" content="${SITE_NAME_PATTERN}">`));
   assert.match(de, /<meta property="og:locale" content="de_DE">/);
   const [website, author, profile] = structuredData(de)[0]["@graph"];
   assert.equal(website["@type"], "WebSite");
   assert.equal(website.inLanguage, "de");
-  assert.deepEqual(author.sameAs, ["https://github.com/TripleT3005", "https://www.twitch.tv/TripleT3005"]);
-  assert.equal(profile.url, "https://ckass.de/de/");
-  assert.match(de, /<link rel="alternate" hreflang="en" href="https:\/\/ckass.de\/en\/">/);
+  assert.deepEqual(author.sameAs, [SOCIAL_LINKS.github, SOCIAL_LINKS.twitch]);
+  assert.equal(profile.url, `${SITE}/de/`);
+  assert.match(de, new RegExp(`<link rel="alternate" hreflang="en" href="${SITE_PATTERN}/en/">`));
   assert.match(de, /\.switch a\[aria-current="page"\]/);
   assert.match(de, /\n<nav class="switch" aria-label="Language \/ Sprache">\n {2}<a href="\/en\/" hreflang="en"/);
   assert.match(de, /<a href="\/de\/" hreflang="de" lang="de" aria-current="page"/);
   assert.match(de, /<li><a href="\/demo\/de\/">Demo<\/a><\/li>/);
   assert.doesNotMatch(de, /\{\{/);
-  assert.match(renderHome(template, results, "en", "/en/"), /<link rel="canonical" href="https:\/\/ckass.de\/en\/">/);
+  assert.match(renderHome(template, results, "en", "/en/"), new RegExp(`<link rel="canonical" href="${SITE_PATTERN}/en/">`));
+});
+
+test("the home page links the social profiles from one place", () => {
+  const template = fs.readFileSync(new URL("../../../templates/home.html", import.meta.url), "utf8");
+  const html = renderHome(template, [], "en", "/en/");
+  for (const link of Object.values(SOCIAL_LINKS)) {
+    assert.ok(!template.includes(link), `templates/home.html contains ${link} instead of a placeholder`);
+    assert.match(html, new RegExp(`<a href="${escapeRegExp(link)}" target="_blank"`));
+  }
+  assert.doesNotMatch(html, /\{\{/);
 });
 
 test("the home about text follows the page language", () => {
@@ -432,12 +449,12 @@ test("the home description lists the projects in the page language", () => {
 
 test("project pages point to themselves as canonical and carry Open Graph tags", () => {
   const { files } = generateProject(PROJECT, memorySource(demoFiles()));
-  assert.match(files.get("en/index.html"), /<link rel="canonical" href="https:\/\/ckass.de\/demo\/en\/">/);
-  assert.match(files.get("de/index.html"), /<link rel="canonical" href="https:\/\/ckass.de\/demo\/de\/">/);
+  assert.match(files.get("en/index.html"), new RegExp(`<link rel="canonical" href="${SITE_PATTERN}/demo/en/">`));
+  assert.match(files.get("de/index.html"), new RegExp(`<link rel="canonical" href="${SITE_PATTERN}/demo/de/">`));
   assert.match(files.get("de/index.html"), /<meta property="og:title" content="Demo">/);
   assert.match(files.get("de/index.html"), /<meta property="og:description" content="Demo · Demo ist ein Werkzeug\.">/);
   const single = generateProject(PROJECT, memorySource({ ...demoFiles(), "README.md": "# Demo\n\nDemo is a tool.\n" })).files.get("index.html");
-  assert.match(single, /<link rel="canonical" href="https:\/\/ckass.de\/demo\/">/);
+  assert.match(single, new RegExp(`<link rel="canonical" href="${SITE_PATTERN}/demo/">`));
 });
 
 test("the sitemap lists indexable pages under their canonical address only", () => {
@@ -446,14 +463,14 @@ test("the sitemap lists indexable pages under their canonical address only", () 
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
     fs.writeFileSync(path.join(dir, file), `<head>${head}</head>`);
   };
-  page("index.html", '<link rel="canonical" href="https://ckass.de/en/">');
-  page("en/index.html", '<link rel="canonical" href="https://ckass.de/en/">');
-  page("demo/de/index.html", '<link rel="canonical" href="https://ckass.de/demo/de/">');
+  page("index.html", `<link rel="canonical" href="${SITE}/en/">`);
+  page("en/index.html", `<link rel="canonical" href="${SITE}/en/">`);
+  page("demo/de/index.html", `<link rel="canonical" href="${SITE}/demo/de/">`);
   page("solo/index.html", "");
   page("404.html", '<meta name="robots" content="noindex, nofollow">');
   assert.equal(
     buildSitemap(dir),
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://ckass.de/demo/de/</loc></url>\n  <url><loc>https://ckass.de/en/</loc></url>\n  <url><loc>https://ckass.de/solo/</loc></url>\n</urlset>\n',
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}/demo/de/</loc></url>\n  <url><loc>${SITE}/en/</loc></url>\n  <url><loc>${SITE}/solo/</loc></url>\n</urlset>\n`,
   );
   assert.deepEqual(checkSitemap(dir), ["sitemap.xml is missing"]);
   fs.writeFileSync(path.join(dir, "sitemap.xml"), buildSitemap(dir));
@@ -461,6 +478,23 @@ test("the sitemap lists indexable pages under their canonical address only", () 
   page("new/index.html", "");
   assert.match(checkSitemap(dir).join(), /out of date/);
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("robots.txt points to the sitemap at the site address and must be up to date", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "robots-"));
+  assert.equal(buildRobots(), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  assert.deepEqual(checkRobots(dir), ["robots.txt is missing"]);
+  fs.writeFileSync(path.join(dir, "robots.txt"), buildRobots());
+  assert.deepEqual(checkRobots(dir), []);
+  fs.writeFileSync(path.join(dir, "robots.txt"), "Sitemap: https://old.example/sitemap.xml\n");
+  assert.match(checkRobots(dir).join(), /out of date/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("the site address comes from the homepage field in package.json", () => {
+  const manifest = JSON.parse(fs.readFileSync(new URL("../../../package.json", import.meta.url), "utf8"));
+  assert.equal(SITE, new URL(manifest.homepage).origin);
+  assert.equal(SITE_NAME, new URL(manifest.homepage).host);
 });
 
 test("legal pages fill in the contact block in the page language and stay out of search results", () => {
@@ -473,10 +507,13 @@ test("legal pages fill in the contact block in the page language and stay out of
   assert.match(de, /<html lang="de">/);
   assert.match(de, /<title>Impressum · ckass<\/title>/);
   assert.match(de, /<meta name="robots" content="noindex">/);
-  assert.match(de, /<link rel="canonical" href="https:\/\/ckass.de\/imprint\/de\/">/);
+  assert.match(de, new RegExp(`<link rel="canonical" href="${SITE_PATTERN}/imprint/de/">`));
   assert.match(de, /<p>Name<br>Deutschland<\/p>\n<p>E-Mail: x<\/p>/);
   assert.match(de, /<a href="\/imprint\/en\/" hreflang="en"/);
-  assert.match(de, /<footer><a href="\/de\/">ckass.de<\/a> · <a href="\/imprint\/de\/">Impressum<\/a> · <a href="\/privacy\/de\/">Datenschutz<\/a><\/footer>/);
+  assert.match(
+    de,
+    new RegExp(`<footer><a href="/de/">${SITE_NAME_PATTERN}</a> · <a href="/imprint/de/">Impressum</a> · <a href="/privacy/de/">Datenschutz</a></footer>`),
+  );
   assert.match(renderLegal(templates, "imprint", "en", "/imprint/en/"), /<p>Name<br>Germany<\/p>\n<p>Email: x<\/p>/);
   assert.doesNotMatch(de, /\{\{/);
   assert.throws(() => renderLegal(templates, "privacy", "de", "/privacy/de/"), /privacy\.de\.html is missing/);
@@ -530,9 +567,9 @@ test("project pages use assets/icons/icon-256.png as preview image when the repo
   const { files } = generateProject(PROJECT, memorySource({ ...demoFiles(), "assets/icons/icon-256.png": PNG }));
   assert.ok(files.get("assets/icons/icon-256.png").equals(PNG));
   const page = files.get("de/index.html");
-  assert.match(page, /<meta property="og:image" content="https:\/\/ckass.de\/demo\/assets\/icons\/icon-256.png">/);
+  assert.match(page, new RegExp(`<meta property="og:image" content="${SITE_PATTERN}/demo/assets/icons/icon-256\\.png">`));
   assert.match(page, /<meta property="og:image:width" content="256">/);
-  assert.equal(structuredData(page)[0]["@graph"][0].image, "https://ckass.de/demo/assets/icons/icon-256.png");
+  assert.equal(structuredData(page)[0]["@graph"][0].image, `${SITE}/demo/assets/icons/icon-256.png`);
 });
 
 test("the site icons in public must match assets/icons", () => {

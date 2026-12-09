@@ -1,4 +1,16 @@
+import fs from "node:fs";
 import { escapeAttr, escapeText } from "./html.mjs";
+
+// Site
+
+const MANIFEST = JSON.parse(fs.readFileSync(new URL("../../package.json", import.meta.url), "utf8"));
+export const SITE = new URL(MANIFEST.homepage).origin;
+export const SITE_NAME = new URL(SITE).host;
+export const SOCIAL_LINKS = {
+  github: "https://github.com/TripleT3005",
+  twitch: "https://www.twitch.tv/TripleT3005",
+  discord: "https://discord.gg/VE6a3SNNuD",
+};
 
 // Styles
 
@@ -174,14 +186,13 @@ const LABELS = {
 
 export const LANGUAGES = { english: "en", deutsch: "de" };
 export const GENERATED_MARK = "by scripts/project-pages -->";
-export const SITE = "https://ckass.de";
 
 const LOCALES = { en: "en_US", de: "de_DE" };
 
 export function openGraph({ title, description, url, lang, image }) {
   const tags = [
     ["og:type", "website"],
-    ["og:site_name", "ckass.de"],
+    ["og:site_name", SITE_NAME],
     ["og:title", title],
     ["og:description", description],
     ["og:url", url],
@@ -206,7 +217,7 @@ export const AUTHOR = {
   alternateName: ["TripleT3005", "ckass"],
   jobTitle: "IT-Systemadministrator",
   url: `${SITE}/`,
-  sameAs: ["https://github.com/TripleT3005", "https://www.twitch.tv/TripleT3005"],
+  sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.twitch],
 };
 
 export function jsonLd(graph) {
@@ -245,7 +256,7 @@ export function homeData({ url, lang, description, image }) {
       "@type": "WebSite",
       "@id": `${SITE}/#website`,
       name: "ckass",
-      alternateName: "ckass.de",
+      alternateName: SITE_NAME,
       url: `${SITE}/`,
       inLanguage: lang,
       description,
@@ -313,7 +324,7 @@ ${STYLE}
 
 ${body.trim()}
 
-  <footer><a href="/${lang}/">ckass.de</a> · ${legalLinks(lang)}</footer>
+  <footer><a href="/${lang}/">${SITE_NAME}</a> · ${legalLinks(lang)}</footer>
 </main>
 </body>
 </html>
@@ -383,7 +394,7 @@ ${STYLE}
 
 ${sectionHtml}
 
-  <footer><a href="${home}">ckass.de</a> · <a href="https://github.com/${escapeAttr(repo)}" target="_blank" rel="noopener noreferrer">${escapeText(repo)}</a> · ${legalLinks(lang)}</footer>
+  <footer><a href="${home}">${SITE_NAME}</a> · <a href="https://github.com/${escapeAttr(repo)}" target="_blank" rel="noopener noreferrer">${escapeText(repo)}</a> · ${legalLinks(lang)}</footer>
 </main>${/<img /.test(introHtml + sectionHtml) ? `\n${ZOOM_SCRIPT}` : ""}
 </body>
 </html>

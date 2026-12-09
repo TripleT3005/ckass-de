@@ -36,3 +36,9 @@ export function buildSitemap(publicDir) {
   const urls = indexablePages(publicDir).map((url) => `  <url><loc>${escapeText(encodeURI(url))}</loc></url>\n`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("")}</urlset>\n`;
 }
+
+// Robots
+
+export function buildRobots() {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
+}

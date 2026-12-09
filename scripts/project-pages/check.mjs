@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { decodeEntities } from "./html.mjs";
 import { GENERATED_MARK, ZOOM_SCRIPT } from "./page.mjs";
-import { buildSitemap, htmlFiles } from "./sitemap.mjs";
+import { buildRobots, buildSitemap, htmlFiles } from "./sitemap.mjs";
 import { SITE_ICONS } from "./sync.mjs";
 
 // Pages
@@ -78,10 +78,16 @@ export function checkSitemap(publicDir) {
   return fs.readFileSync(file, "utf8") === buildSitemap(publicDir) ? [] : ["sitemap.xml is out of date, run scripts/project-pages/sync.mjs"];
 }
 
+export function checkRobots(publicDir) {
+  const file = path.join(publicDir, "robots.txt");
+  if (!fs.existsSync(file)) return ["robots.txt is missing"];
+  return fs.readFileSync(file, "utf8") === buildRobots() ? [] : ["robots.txt is out of date, run scripts/project-pages/sync.mjs"];
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const publicDir = path.resolve(process.argv[2] ?? fileURLToPath(new URL("../../public", import.meta.url)));
   const { files, problems } = checkSite(publicDir);
-  problems.push(...checkSitemap(publicDir));
+  problems.push(...checkSitemap(publicDir), ...checkRobots(publicDir));
   if (!process.argv[2]) problems.push(...checkSiteIcons(publicDir, fileURLToPath(new URL("../../assets/icons", import.meta.url))));
   for (const problem of problems) console.log(`::error::${problem}`);
   console.log(`Checked ${files} pages, ${problems.length} problem(s).`);
