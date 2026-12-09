@@ -140,8 +140,10 @@ export function languageSwitch(languages, current, prefix) {
 
 // Redirect
 
+// A skipped entry is either empty or starts with a character that is neither space nor comma. That leaves only one way
+// to split the header, so a header without a match fails in linear time instead of backtracking exponentially.
 export function acceptLanguagePattern(language, languages) {
-  return String.raw`^(?:\s*(?!(?:${languages.join("|")})\b)[^,]*,)*\s*${language}\b`;
+  return String.raw`^(?:\s*(?:,|(?!(?:${languages.join("|")})\b)[^,\s][^,]*,))*\s*${language}\b`;
 }
 
 export function redirectRules(base, languages) {

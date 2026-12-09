@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -308,8 +309,22 @@ test("the redirect picks the first supported browser language", () => {
     "fr-FR,it": false,
     dense: false,
     "": false,
+    " , fr , de": true,
+    "fr, en, de": false,
+    " en,de": false,
   };
   for (const [header, german] of Object.entries(cases)) assert.equal(pattern.test(header), german, header);
+});
+
+test("the redirect handles a long header with many empty entries quickly", () => {
+  const empty = Array(2000).fill("   ").join(",");
+  const script = 'const pattern = new RegExp(process.argv[1], "i"); process.stdout.write(process.argv.slice(2).map((h) => pattern.test(h)).join());';
+  const run = spawnSync(process.execPath, ["-e", script, acceptLanguagePattern("de", ["en", "de"]), `${empty},xde`, `${empty},de`], {
+    encoding: "utf8",
+    timeout: 5000,
+  });
+  assert.equal(run.error, undefined, "matching took longer than 5 seconds");
+  assert.equal(run.stdout, "false,true");
 });
 
 test("the link check finds missing anchors and active content", () => {
