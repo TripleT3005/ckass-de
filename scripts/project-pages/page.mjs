@@ -10,7 +10,7 @@ export const SWITCH_STYLE = `.switch{display:flex;gap:.25rem}
 .switch svg{display:block;width:1.75rem;height:1.15rem;border-radius:.15rem}
 @media (prefers-reduced-motion:reduce){.switch a{transition:none}}`;
 
-const STYLE = `:root{--bg:#F3F4F1;--ink:#1B2B23;--muted:#6B7A72;--accent:#2F6B4E;--line:#D9DDD8;--code:#E6E9E4;color-scheme:light;box-sizing:border-box}
+const STYLE = `:root{--bg:#F3F4F1;--ink:#1B2B23;--muted:#5C6B63;--accent:#2F6B4E;--line:#D9DDD8;--code:#E6E9E4;color-scheme:light;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root{--bg:#111614;--ink:#E5EAE6;--muted:#8A9A91;--accent:#86BC9C;--line:#26302B;--code:#1B2320;color-scheme:dark}}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-behavior:smooth}

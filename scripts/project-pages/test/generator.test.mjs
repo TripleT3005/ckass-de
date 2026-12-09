@@ -591,3 +591,44 @@ test("the site icons in public must match assets/icons", () => {
   assert.match(checkSiteIcons(site, icons).join(), /favicon.svg does not match assets\/icons\/icon.svg/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+// Contrast
+
+function luminance(hex) {
+  const [r, g, b] = hex.match(/[0-9a-f]{2}/gi).map((pair) => {
+    const value = Number.parseInt(pair, 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a, b) {
+  const [lighter, darker] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function palettes(html) {
+  const colors = (block) => Object.fromEntries([...block.matchAll(/--([a-z]+):(#[0-9A-Fa-f]{6})/g)].map(([, name, value]) => [name, value]));
+  return {
+    light: colors(/:root\{([^}]*)\}/.exec(html)[1]),
+    dark: colors(/prefers-color-scheme:dark\)\{:root\{([^}]*)\}/.exec(html)[1]),
+  };
+}
+
+test("text colors reach a contrast of at least 4.5:1 in light and dark mode", () => {
+  const pages = {
+    "generated pages": renderLegal({ contact: "", "imprint.en": "<p>x</p>" }, "imprint", "en", "/imprint/en/"),
+    "templates/home.html": fs.readFileSync(new URL("../../../templates/home.html", import.meta.url), "utf8"),
+    "public/404.html": fs.readFileSync(new URL("../../../public/404.html", import.meta.url), "utf8"),
+  };
+  for (const [page, html] of Object.entries(pages)) {
+    for (const [mode, colors] of Object.entries(palettes(html))) {
+      for (const background of ["bg", "code"].filter((name) => colors[name])) {
+        for (const text of ["ink", "muted", "accent"].filter((name) => colors[name])) {
+          const ratio = contrast(colors[text], colors[background]);
+          assert.ok(ratio >= 4.5, `${page}, ${mode} mode: --${text} on --${background} has ${ratio.toFixed(2)}:1`);
+        }
+      }
+    }
+  }
+});
