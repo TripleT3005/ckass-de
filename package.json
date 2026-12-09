@@ -6,7 +6,7 @@
   "scripts": {
     "check": "biome ci --error-on-warnings",
     "format": "biome check --write",
-    "test": "node --test scripts/project-pages/test/*.test.mjs"
+    "test": "node --test scripts/project-pages/test/*.test.mjs scripts/deploy/test/*.test.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10"
