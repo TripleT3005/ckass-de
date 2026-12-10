@@ -34,7 +34,7 @@ Rules for the README:
 - Images from the repository (PNG, JPEG, GIF, WebP, SVG without scripts) are copied; external images are removed. As a second layer, the server sends every SVG with a Content Security Policy (`default-src 'none'; style-src 'unsafe-inline'`), so an SVG opened directly can neither run scripts nor load anything.
 - Raw HTML is limited to `p`, `img` (`src`, `alt`, `width`, `align`) and `br`; anything else is shown as text.
 
-Pull requests opened by a workflow with the `GITHUB_TOKEN` do not start other workflows. That is why tests and the link check run inside the sync workflow before the pull request is opened. Needed once: *Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"*.
+Pull requests opened by a workflow with the `GITHUB_TOKEN` only start other workflows after someone with write access approves them. That is why tests and the link check run inside the sync workflow before the pull request is opened, and the CI workflow leaves out pull requests that only change `public/`; after the merge it checks `main` in full. Needed once: *Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"*.
 
 `--only <slug>` builds single projects only; the home page keeps the entries of the other projects. `--local <slug>=<folder>` reads the README from a local folder.
 
@@ -96,7 +96,7 @@ Regeln für die README:
 - Bilder aus dem Repo (PNG, JPEG, GIF, WebP, SVG ohne Skripte) werden mitkopiert; externe Bilder werden entfernt. Als zweite Schicht sendet der Server jedes SVG mit einer Content Security Policy (`default-src 'none'; style-src 'unsafe-inline'`), sodass ein direkt geöffnetes SVG weder Skripte ausführen noch etwas nachladen kann.
 - Roh-HTML ist auf `p`, `img` (`src`, `alt`, `width`, `align`) und `br` beschränkt, alles andere erscheint als Text.
 
-Pull Requests, die ein Workflow mit dem `GITHUB_TOKEN` öffnet, starten keine weiteren Workflows. Darum laufen Tests und Link-Prüfung im Sync-Workflow selbst, bevor der Pull Request entsteht. Einmalig nötig: *Settings → Actions → General → „Allow GitHub Actions to create and approve pull requests“*.
+Pull Requests, die ein Workflow mit dem `GITHUB_TOKEN` öffnet, starten weitere Workflows erst, wenn jemand mit Schreibrechten sie freigibt. Darum laufen Tests und Link-Prüfung im Sync-Workflow selbst, bevor der Pull Request entsteht, und der CI-Workflow lässt Pull Requests aus, die nur `public/` ändern; nach dem Merge prüft er `main` vollständig. Einmalig nötig: *Settings → Actions → General → „Allow GitHub Actions to create and approve pull requests“*.
 
 `--only <slug>` erzeugt nur einzelne Projekte; die Startseite behält die Einträge der übrigen Projekte. `--local <slug>=<ordner>` nimmt die README aus einem lokalen Ordner.
 

@@ -1,6 +1,10 @@
 name: CI
 on:
   pull_request:
+    # Pull requests of the sync workflow only change the generated pages and are checked there; opened with the
+    # GITHUB_TOKEN, their runs would wait for an approval and fail once the pull request is merged without it.
+    paths-ignore:
+      - public/**
   push:
     branches: [main]
 
