@@ -36,20 +36,35 @@ jobs:
 
       - name: Upload per SFTP
         env:
-          HOST: ${{ secrets.SFTP_HOST }}
-          USER: ${{ secrets.SFTP_USER }}
-          PASS: ${{ secrets.SFTP_PASS }}
-          KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASS: ${{ secrets.SFTP_PASS }}
+          SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
+          SFTP_PATH: ${{ secrets.SFTP_PATH }}
         run: |
+          for secret in SFTP_HOST SFTP_USER SFTP_PASS SFTP_KNOWN_HOSTS SFTP_PATH; do
+            if [ -z "${!secret}" ]; then
+              echo "::error::The repository secret $secret is missing."
+              exit 1
+            fi
+          done
+          # The folder is written into the lftp script, so quotes, separators and line breaks must not reach it.
+          safe_path='^[A-Za-z0-9._/-]+$'
+          if [[ ! "$SFTP_PATH" =~ $safe_path ]]; then
+            echo "::error::SFTP_PATH may only contain A-Z, a-z, 0-9, \".\", \"_\", \"/\" and \"-\"."
+            exit 1
+          fi
           sudo apt-get update
           sudo apt-get install -y lftp
           mkdir -p ~/.ssh
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          lftp -c "set cmd:fail-exit yes;
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The password reaches lftp through its environment instead of the command line.
+          # Changing into the folder first stops the deploy if it does not exist, instead of creating it.
+          LFTP_PASSWORD="$SFTP_PASS" lftp -c "set cmd:fail-exit yes;
             set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts';
-            open -u \"$USER\",\"$PASS\" sftp://$HOST;
+            open --env-password -u \"$SFTP_USER\" sftp://$SFTP_HOST;
+            cd \"$SFTP_PATH\";
             mirror -R --verbose \
               --exclude-glob .git* --exclude .github/ \
-              ./public/ /www/;
-            cd /www/;
+              ./public/ ./;
             source \"$RUNNER_TEMP/removals.lftp\""

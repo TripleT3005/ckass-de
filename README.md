@@ -50,6 +50,8 @@ The site logo lives in [`assets/icons/icon.svg`](assets/icons) as the only sourc
 
 On every push to `main`, [`deploy.yml`](.github/workflows/deploy.yml) uploads `public/` to the web server via SFTP. It also removes the files that were deleted from `public/` since the last successful deploy, and the folders this leaves empty. For that, [`scripts/deploy/removals.mjs`](scripts/deploy/removals.mjs) compares `public/` in the commit of the last successful deploy run with the current commit. The first deploy removes nothing.
 
+The deploy reads the repository secrets `SFTP_HOST` (host name, with `:port` if the server does not use port 22), `SFTP_USER`, `SFTP_PASS`, `SFTP_KNOWN_HOSTS` (the server's host key in `known_hosts` format, for example from `ssh-keyscan`; the connection only goes through if it matches) and `SFTP_PATH` (the site's folder on the server, relative to the login folder or absolute). The folder must already exist; otherwise the deploy stops before uploading anything. lftp gets the password through an environment variable, not on its command line.
+
 ### Privacy
 
 The site is fully static (HTML, CSS and a little JavaScript) with no external resources, cookies or tracking. It uses the device's system font.
@@ -111,6 +113,8 @@ Das Logo der Website liegt als einzige Quelle in [`assets/icons/icon.svg`](asset
 #### Deploy
 
 Bei jedem Push auf `main` lädt [`deploy.yml`](.github/workflows/deploy.yml) `public/` per SFTP auf den Webserver. Dabei entfernt er die Dateien, die seit dem letzten erfolgreichen Deploy aus `public/` gelöscht wurden, und die Ordner, die dadurch leer werden. Dazu vergleicht [`scripts/deploy/removals.mjs`](scripts/deploy/removals.mjs) `public/` im Commit des letzten erfolgreichen Deploy-Laufs mit dem aktuellen Commit. Der erste Deploy entfernt nichts.
+
+Der Deploy liest die Repository-Secrets `SFTP_HOST` (Hostname, mit `:port`, wenn der Server nicht Port 22 nutzt), `SFTP_USER`, `SFTP_PASS`, `SFTP_KNOWN_HOSTS` (Host-Schlüssel des Servers im `known_hosts`-Format, z. B. von `ssh-keyscan`; die Verbindung kommt nur zustande, wenn er passt) und `SFTP_PATH` (Ordner der Website auf dem Server, relativ zum Login-Ordner oder absolut). Der Ordner muss schon existieren, sonst bricht der Deploy ab, bevor er etwas hochlädt. lftp bekommt das Passwort über eine Umgebungsvariable, nicht über die Befehlszeile.
 
 ### Datenschutz
 
