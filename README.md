@@ -31,7 +31,7 @@ Rules for the README:
 - Everything between `<!-- web:skip -->` and `<!-- /web:skip -->` is left out. A missing end marker stops the generator.
 - Anchors are built like on GitHub across the whole README (`#firmware`, `#firmware-1` …). Links to left-out sections point to the README on GitHub.
 - Relative links become GitHub URLs (`blob`, `tree`, `../../releases`). Targets missing from the repository are an error.
-- Images from the repository (PNG, JPEG, GIF, WebP, SVG without scripts) are copied; external images are removed. As a second layer, the server sends every SVG with a Content Security Policy (`default-src 'none'; style-src 'unsafe-inline'`), so an SVG opened directly can neither run scripts nor load anything.
+- Images from the repository (PNG, JPEG, GIF, WebP, SVG without scripts) are copied; external images are removed. As a second layer, the server sends every SVG with a Content Security Policy (`default-src 'none'; style-src 'unsafe-inline'`), so an SVG opened directly can neither run scripts nor load anything. Every response also carries `Strict-Transport-Security` (one year, without subdomains), `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`.
 - Raw HTML is limited to `p`, `img` (`src`, `alt`, `width`, `align`) and `br`; anything else is shown as text.
 
 Pull requests opened by a workflow with the `GITHUB_TOKEN` only start other workflows after someone with write access approves them. That is why tests and the link check run inside the sync workflow before the pull request is opened, and the CI workflow leaves out pull requests that only change `public/`; after the merge it checks `main` in full. Needed once: *Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"*.
@@ -56,7 +56,7 @@ The deploy reads the repository secrets `SFTP_HOST` (host name, with `:port` if 
 
 The site is fully static (HTML, CSS and a little JavaScript) with no external resources, cookies or tracking. It uses the device's system font.
 
-Visitors' browsers only load files from ckass.de itself; nothing else is requested and nothing is sent beyond the normal page requests. The language redirect reads the `Accept-Language` header and stores nothing. Only the workflows contact GitHub, on GitHub's own runners: the sync workflow reads the READMEs and images of the projects, the deploy workflow the commit of its last successful run.
+Visitors' browsers only load files from ckass.de itself; nothing else is requested and nothing is sent beyond the normal page requests. Links to other sites do not pass on the address of the page (`Referrer-Policy: no-referrer`). The language redirect reads the `Accept-Language` header and stores nothing. Only the workflows contact GitHub, on GitHub's own runners: the sync workflow reads the READMEs and images of the projects, the deploy workflow the commit of its last successful run.
 
 ### Building
 
@@ -95,7 +95,7 @@ Regeln für die README:
 - Alles zwischen `<!-- web:skip -->` und `<!-- /web:skip -->` fehlt auf der Seite. Fehlt das Ende, bricht der Generator ab.
 - Sprungmarken werden wie auf GitHub über die ganze README gebildet (`#firmware`, `#firmware-1` …). Links auf weggelassene Abschnitte zeigen auf die README auf GitHub.
 - Relative Links werden zu GitHub-Adressen (`blob`, `tree`, `../../releases`). Ziele, die es im Repo nicht gibt, sind ein Fehler.
-- Bilder aus dem Repo (PNG, JPEG, GIF, WebP, SVG ohne Skripte) werden mitkopiert; externe Bilder werden entfernt. Als zweite Schicht sendet der Server jedes SVG mit einer Content Security Policy (`default-src 'none'; style-src 'unsafe-inline'`), sodass ein direkt geöffnetes SVG weder Skripte ausführen noch etwas nachladen kann.
+- Bilder aus dem Repo (PNG, JPEG, GIF, WebP, SVG ohne Skripte) werden mitkopiert; externe Bilder werden entfernt. Als zweite Schicht sendet der Server jedes SVG mit einer Content Security Policy (`default-src 'none'; style-src 'unsafe-inline'`), sodass ein direkt geöffnetes SVG weder Skripte ausführen noch etwas nachladen kann. Jede Antwort trägt außerdem `Strict-Transport-Security` (ein Jahr, ohne Subdomains), `X-Content-Type-Options: nosniff` und `Referrer-Policy: no-referrer`.
 - Roh-HTML ist auf `p`, `img` (`src`, `alt`, `width`, `align`) und `br` beschränkt, alles andere erscheint als Text.
 
 Pull Requests, die ein Workflow mit dem `GITHUB_TOKEN` öffnet, starten weitere Workflows erst, wenn jemand mit Schreibrechten sie freigibt. Darum laufen Tests und Link-Prüfung im Sync-Workflow selbst, bevor der Pull Request entsteht, und der CI-Workflow lässt Pull Requests aus, die nur `public/` ändern; nach dem Merge prüft er `main` vollständig. Einmalig nötig: *Settings → Actions → General → „Allow GitHub Actions to create and approve pull requests“*.
@@ -120,7 +120,7 @@ Der Deploy liest die Repository-Secrets `SFTP_HOST` (Hostname, mit `:port`, wenn
 
 Die Seite ist rein statisch (HTML, CSS und ein wenig JavaScript) und kommt ohne externe Ressourcen, Cookies und Tracking aus. Verwendet wird die Systemschrift des Geräts.
 
-Browser von Besuchern laden nur Dateien von ckass.de selbst; nichts anderes wird abgerufen, und über die normalen Seitenabrufe hinaus wird nichts gesendet. Die Sprachweiterleitung liest den `Accept-Language`-Header und speichert nichts. Nur die Workflows greifen auf GitHub zu, auf GitHubs eigenen Runnern: Der Sync-Workflow liest READMEs und Bilder der Projekte, der Deploy-Workflow den Commit seines letzten erfolgreichen Laufs.
+Browser von Besuchern laden nur Dateien von ckass.de selbst; nichts anderes wird abgerufen, und über die normalen Seitenabrufe hinaus wird nichts gesendet. Links zu anderen Seiten geben die Adresse der Seite nicht weiter (`Referrer-Policy: no-referrer`). Die Sprachweiterleitung liest den `Accept-Language`-Header und speichert nichts. Nur die Workflows greifen auf GitHub zu, auf GitHubs eigenen Runnern: Der Sync-Workflow liest READMEs und Bilder der Projekte, der Deploy-Workflow den Commit seines letzten erfolgreichen Laufs.
 
 ### Bauen
 
