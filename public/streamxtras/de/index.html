@@ -88,7 +88,7 @@ dialog.zoom img{display:block;max-width:96vw;max-height:96vh;width:auto;height:a
 
 <section id="deutsch">
 <p>Schlanke, selbst betriebene Extras für deinen Stream in OBS – Chatbox, Alerts und mehr – als kostenlose Alternative zu gehosteten Overlay-Diensten.
-Eine kleine Begleit-Anwendung läuft im Infobereich (Tray), liefert die Overlays und eine Einstellungsseite auf deinem Rechner aus und verbindet sie mit Twitch. Kein Konto bei einem Drittanbieter, kein Tracking, keine externen Schriften oder Skripte.</p>
+Eine kleine Companion-App läuft im Infobereich (Tray), liefert die Overlays und eine Einstellungsseite auf deinem Rechner aus und verbindet sie mit Twitch. Kein Konto bei einem Drittanbieter, kein Tracking, keine externen Schriften oder Skripte.</p>
 <div class="links">
   <a href="https://github.com/TripleT3005/StreamXtras/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
   <a href="https://github.com/TripleT3005/StreamXtras/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
@@ -110,7 +110,7 @@ Eine kleine Begleit-Anwendung läuft im Infobereich (Tray), liefert die Overlays
 <li><strong>Letzte Ereignisse</strong> – die letzten Follower, Abos, Geschenkabos, Cheers oder Raids, z. B. für eine BRB-Szene</li>
 <li><strong>Top-Emotes</strong> – die meistgenutzten Emotes im Chat über einen gewählten Zeitraum</li>
 <li><strong>Sprachausgabe</strong> – liest Alerts und Zuschauer-Nachrichten mit den Stimmen des Betriebssystems vor</li>
-<li><strong>Begleit-Anwendung</strong> – Tray-Icon, lokale Einstellungsseite mit Live-Vorschau, Einstellungen wirken ohne Neuladen der OBS-Quelle</li>
+<li><strong>Companion-App</strong> – Tray-Icon, lokale Einstellungsseite mit Live-Vorschau, Einstellungen wirken ohne Neuladen der OBS-Quelle</li>
 </ul>
 <h3 id="installation-1">Installation</h3>
 <p><strong>Windows:</strong> <code>StreamXtras-&lt;Version&gt;-windows-x64-setup.exe</code> unter <a href="https://github.com/TripleT3005/StreamXtras/releases" target="_blank" rel="noopener noreferrer">Releases</a> herunterladen und ausführen. Es installiert für den aktuellen Benutzer ohne Administratorrechte (nach <code>%LOCALAPPDATA%\Programs\StreamXtras</code>); „Für alle Benutzer installieren“ installiert nach <code>C:\Program Files\StreamXtras</code> und fragt nach Administratorrechten. Optionen: Startmenü-Eintrag (an), Desktop-Verknüpfung (aus), mit Windows starten (aus). Statt des Installers geht auch das portable Archiv <code>…-windows-x64-portable.zip</code>.</p>
@@ -141,12 +141,12 @@ Eine kleine Begleit-Anwendung läuft im Infobereich (Tray), liefert die Overlays
 <p>Einstellungen und Overlays gelten pro Benutzer und werden vom Installer nicht gesetzt. Die Deinstallation entfernt Programm, Verknüpfungen und Autostart-Eintrag, lässt Einstellungen und hochgeladene Dateien in <code>%APPDATA%\StreamXtras</code> und den Twitch-Login in <code>%LOCALAPPDATA%\StreamXtras</code> aber stehen.</p>
 <h3 id="bedienung">Bedienung</h3>
 <ol>
-<li>Begleit-Anwendung starten. Beim ersten Start öffnet sich die Einstellungsseite im Browser, danach per Klick auf das Tray-Icon.</li>
+<li>Companion-App starten. Beim ersten Start öffnet sich die Einstellungsseite im Browser, danach per Klick auf das Tray-Icon.</li>
 <li>Auf der Einstellungsseite mit Twitch anmelden (nötig für Alerts, Ziele, letzte Ereignisse und alle Badges) und im Chatbox-Tab den Kanal prüfen.</li>
 <li>Die URL eines Overlays aus seinem Tab kopieren (z. B. <code>http://127.0.0.1:47820/chatbox/</code>) und in OBS als Browserquelle hinzufügen, <strong>Lokale Datei</strong> nicht anhaken. Breite und Höhe wie auf der Einstellungsseite wählen.</li>
 </ol>
 <h4 id="twitch-login-1">Twitch-Login</h4>
-<p>Twitch öffnet sich mit bereits eingetragenem Code, du bestätigst, fertig. Der Login gewährt nur Lesezugriff (Bits, Kanalpunkte-Einlösungen, Abos, Follower, Chat-Benachrichtigungen für Abo-Stufen und Nachrichten, Creator-Ziele), wird automatisch erneuert und bleibt gültig, solange die Anwendung mindestens alle 30 Tage einmal läuft. Bittet die Einstellungsseite nach einem Update um eine neue Anmeldung, braucht eine neue Funktion eine weitere Berechtigung.</p>
+<p>Twitch öffnet sich mit bereits eingetragenem Code, du bestätigst, fertig. Der Login gewährt nur Lesezugriff (Bits, Abos, Follower, Chat-Benachrichtigungen für Abo-Stufen und Nachrichten, Creator-Ziele), wird automatisch erneuert und bleibt gültig, solange die Anwendung mindestens alle 30 Tage einmal läuft. Bittet die Einstellungsseite nach einem Update um eine neue Anmeldung, braucht eine neue Funktion eine weitere Berechtigung.</p>
 <p>Release-Builds enthalten die Client-ID dieses Projekts. Um eine eigene Twitch-Anwendung zu nutzen (oder beim Selbstbauen), unter <a href="https://dev.twitch.tv/console" target="_blank" rel="noopener noreferrer">dev.twitch.tv</a> eine Anwendung mit Client-Typ <strong>Öffentlich</strong> und Weiterleitungs-URL <code>http://localhost</code> registrieren und ihre Client-ID in die <code>config.json</code> eintragen:</p>
 <pre><code>{ &quot;twitchClientId&quot;: &quot;deine-client-id&quot; }</code></pre>
 <h4 id="chatbox">Chatbox</h4>
@@ -156,10 +156,10 @@ Eine kleine Begleit-Anwendung läuft im Infobereich (Tray), liefert die Overlays
 <p>URL-Parameter überschreiben die gespeicherten Einstellungen für eine einzelne Browserquelle, z. B. <code>?channel=andererkanal&amp;fontSize=24</code>. Die Parameternamen sind die Schlüssel im Abschnitt <code>chatbox</code> der <code>config.json</code>. Nutzer, die nie eine Namensfarbe gewählt haben, bekommen statt einer zufälligen eine feste Farbe aus Twitchs Palette, abhängig von ihrer Nutzer-ID.</p>
 <h4 id="alertbox">Alertbox</h4>
 <p>Die Alertbox zeigt immer einen Alert an, weitere warten in einer Warteschlange. Alerts gelten immer für den angemeldeten Kanal. Die Liste links wechselt zwischen den allgemeinen Einstellungen und den Alert-Typen; die Checkbox neben einem Typ schaltet ihn ein oder aus. Jeder Typ hat dieselben Optionen: Text mit Platzhaltern (<code>{name}</code>, <code>{amount}</code> für Monate, Geschenkabos, Bits oder Zuschauer, <code>{tier}</code>, <code>{message}</code>), Bild oder Video, stattdessen das Profilbild des Nutzers, Sound, Dauer und Sprachausgabe. Videos laufen bis zum Ende, mit eigenem Ton.</p>
-<p>Varianten ersetzen diese Optionen für einzelne Alerts, z. B. für genau 67 Bits, ab 500 Bits, für eine Abo-Stufe oder für den Raid eines bestimmten Streamers. Es gilt die erste passende Variante. In der Testzeile unter der Vorschau trägst du Anzahl, Stufe, Twitch-Namen und Nachricht ein: „Show in preview“ spielt den Alert in der Vorschau ab, „Send to OBS“ in jeder geöffneten Alertbox. Wer den Sound in OBS mischen möchte, aktiviert in der Browserquelle „Audio über OBS steuern“.</p>
-<p>Die Zeile „Live“ steuert alle geöffneten Alertboxen: den letzten echten Alert wiederholen, den gerade gezeigten Alert überspringen (z. B. bei einem Raid) oder Alerts pausieren, z. B. für Aufnahmen. Während der Pause warten neue Alerts in der Warteschlange, und ein Banner auf jedem Tab der Einstellungsseite zeigt das an. Ein Neustart der Begleit-Anwendung beendet die Pause.</p>
+<p>Varianten ersetzen diese Optionen für einzelne Alerts, z. B. für genau 67 Bits, ab 500 Bits, für eine Abo-Stufe oder für den Raid eines bestimmten Streamers. Es gilt die erste passende Variante. In der Testzeile unter der Vorschau trägst du Anzahl, Stufe, Twitch-Namen und Nachricht ein: „In der Vorschau zeigen“ spielt den Alert in der Vorschau ab, „An OBS senden“ in jeder geöffneten Alertbox. Wer den Sound in OBS mischen möchte, aktiviert in der Browserquelle „Audio über OBS steuern“.</p>
+<p>Die Zeile „Live“ steuert alle geöffneten Alertboxen: den letzten echten Alert wiederholen, den gerade gezeigten Alert überspringen (z. B. bei einem Raid) oder Alerts pausieren, z. B. für Aufnahmen. Während der Pause warten neue Alerts in der Warteschlange, und ein Banner auf jedem Tab der Einstellungsseite zeigt das an. Ein Neustart der Companion-App beendet die Pause.</p>
 <p>Sollen in einer Browserquelle nur bestimmte Alert-Typen erscheinen, hängst du sie an die Adresse an, z. B. <code>http://127.0.0.1:47820/alertbox/?types=follow,raid</code>. Verfügbare Typen: <code>follow</code>, <code>sub</code>, <code>gift</code>, <code>cheer</code>, <code>raid</code>.</p>
-<p>Die Sprachausgabe ist standardmäßig aus und wird je Alert-Typ eingeschaltet, mit einem Mindestwert für Geschenkabos und Cheers und einer Auswahl der Stufen bei Abos. Stimme, Lautstärke und maximale Länge stellst du unter General ein. Cheer-Emotes wie <code>Cheer100</code> werden vor dem Vorlesen entfernt.</p>
+<p>Die Sprachausgabe ist standardmäßig aus und wird je Alert-Typ eingeschaltet, mit einem Mindestwert für Geschenkabos und Cheers und einer Auswahl der Stufen bei Abos. Stimme, Lautstärke und maximale Länge stellst du unter Allgemein ein. Cheer-Emotes wie <code>Cheer100</code> werden vor dem Vorlesen entfernt.</p>
 <p>Hochgeladene Dateien (MP3, OGG, WAV, PNG, GIF, WebP, JPEG, MP4, WebM, bis 50 MB) liegen im Ordner <code>media</code> im Konfigurationsordner. Der Dateityp wird am Inhalt erkannt; SVG-Dateien werden nicht angenommen.</p>
 <h4 id="ziele-letzte-ereignisse-und-top-emotes">Ziele, letzte Ereignisse und Top-Emotes</h4>
 <ul>
@@ -171,15 +171,15 @@ Eine kleine Begleit-Anwendung läuft im Infobereich (Tray), liefert die Overlays
 <p>Die Einstellungsseite, die Diagnoseseite und das Tray-Menü gibt es in mehreren Sprachen, siehe <a href="https://github.com/TripleT3005/StreamXtras/blob/main/LANGUAGES.md" target="_blank" rel="noopener noreferrer">LANGUAGES.md</a>. Standardmäßig folgt StreamXtras der Anzeigesprache deines Systems; die Auswahl oben rechts auf der Einstellungsseite legt sie fest. Dialekte und Spaßsprachen gibt es nur dort. Das Tray-Menü wechselt nach einem Neustart von StreamXtras. Texte, die im Stream erscheinen, etwa die Alert-Texte, sind Einstellungen und bleiben so, wie du sie eingetragen hast.</p>
 <p>Alle Übersetzungen wurden von Claude (KI) erzeugt; geprüfte Dateien nennen die prüfende Person. Korrekturen sind als Issue oder Pull Request willkommen. Um eine eigene Übersetzung auszuprobieren, kopiere <code>web/lang/en.lang</code> nach <code>lang/&lt;code&gt;.lang</code> im Einstellungsordner (Windows: <code>%APPDATA%\StreamXtras\lang</code>) und übersetze die Texte; fehlende Texte fallen auf Englisch zurück.</p>
 <h4 id="updates-1">Updates</h4>
-<p>Beim Öffnen der Einstellungsseite prüft die Begleit-Anwendung höchstens einmal am Tag, ob es ein neueres Release gibt, und zeigt dann neben der Version einen Link dorthin. Es wird nichts automatisch heruntergeladen oder installiert.</p>
+<p>Beim Öffnen der Einstellungsseite prüft die Companion-App höchstens einmal am Tag, ob es ein neueres Release gibt, und zeigt dann neben der Version einen Link dorthin. Es wird nichts automatisch heruntergeladen oder installiert. „Nach Updates suchen“ unten auf der Einstellungsseite schaltet die Prüfung ab (<code>&quot;checkForUpdates&quot;: false</code> in der <code>config.json</code>); dann geht keine Anfrage an GitHub.</p>
 <h3 id="funktionsweise">Funktionsweise</h3>
-<p>Die Begleit-Anwendung ist ein kleines Rust-Programm mit Tray-Icon und einem Webserver, der nur auf <code>127.0.0.1</code> lauscht (Port 47820). Er liefert die Overlays und die Einstellungsseite aus seinem Ordner <code>web</code> aus; OBS zeigt die Overlays als Browserquellen. Einstellungen gehen beim Ändern direkt an geöffnete Overlays, OBS muss sie also nie neu laden.</p>
-<p>Chatbox und Top-Emotes verbinden sich selbst mit dem Twitch-Chat, anonym und nur lesend. Mit dem Twitch-Login empfängt die Begleit-Anwendung Follows, Abos, Geschenkabos, Cheers, Raids und Zieländerungen über Twitch EventSub und gibt sie an die Overlays weiter. Die Sprachausgabe nutzt die Sprachausgabe des Betriebssystems (Windows-Stimmen, <code>say</code> unter macOS, <code>espeak-ng</code> unter Linux).</p>
+<p>Die Companion-App ist ein kleines Rust-Programm mit Tray-Icon und einem Webserver, der nur auf <code>127.0.0.1</code> lauscht (Port 47820). Er liefert die Overlays und die Einstellungsseite aus seinem Ordner <code>web</code> aus; OBS zeigt die Overlays als Browserquellen. Einstellungen gehen beim Ändern direkt an geöffnete Overlays, OBS muss sie also nie neu laden.</p>
+<p>Chatbox und Top-Emotes verbinden sich selbst mit dem Twitch-Chat, anonym und nur lesend. Mit dem Twitch-Login empfängt die Companion-App Follows, Abos, Geschenkabos, Cheers, Raids und Zieländerungen über Twitch EventSub und gibt sie an die Overlays weiter. Die Sprachausgabe nutzt die Sprachausgabe des Betriebssystems (Windows-Stimmen, <code>say</code> unter macOS, <code>espeak-ng</code> unter Linux).</p>
 <p>Alle Daten bleiben in den Ordnern deines Benutzerkontos. Unter Windows liegt alles, was dir gehört und mit deinem Profil mitwandern darf, in <code>%APPDATA%\StreamXtras</code>, alles an diesen Rechner Gebundene in <code>%LOCALAPPDATA%\StreamXtras</code>. Unter macOS (<code>~/Library/Application Support/StreamXtras</code>) und Linux (<code>~/.config/streamxtras</code>) liegt alles in einem Ordner.</p>
 <div class="table"><table>
 <thead><tr><th>Datei</th><th>Inhalt</th><th>Ordner unter Windows</th></tr></thead>
 <tbody>
-<tr><td><code>config.json</code></td><td>Einstellungen aller Overlays, die Sprache und der Port</td><td><code>%APPDATA%</code></td></tr>
+<tr><td><code>config.json</code></td><td>Einstellungen aller Overlays, die Sprache, der Port und die Update-Prüfung</td><td><code>%APPDATA%</code></td></tr>
 <tr><td><code>history.json</code></td><td>Die letzten 20 Ereignisse je Typ für die letzten Ereignisse</td><td><code>%APPDATA%</code></td></tr>
 <tr><td><code>media/</code></td><td>Deine hochgeladenen Bilder, Videos und Sounds</td><td><code>%APPDATA%</code></td></tr>
 <tr><td><code>lang/</code></td><td>Deine eigenen Sprachdateien (optional)</td><td><code>%APPDATA%</code></td></tr>
@@ -188,19 +188,19 @@ Eine kleine Begleit-Anwendung läuft im Infobereich (Tray), liefert die Overlays
 </tbody>
 </table></div>
 <h3 id="datenschutz">Datenschutz</h3>
-<p>StreamXtras hat keine Telemetrie und keinen eigenen Server. Einstellungsseite und Overlays sprechen nur mit der Begleit-Anwendung auf deinem Rechner. Diese Netzwerkzugriffe gibt es:</p>
+<p>StreamXtras hat keine Telemetrie und keinen eigenen Server. Außer mit der Companion-App auf deinem Rechner verbinden sich Einstellungsseite und Overlays nur mit den Diensten in dieser Tabelle; die Companion-App selbst nur mit Twitch und GitHub. Diese Netzwerkzugriffe gibt es:</p>
 <div class="table"><table>
 <thead><tr><th>Zugriff</th><th>Wann</th><th>Gesendet</th><th>Abgerufen</th></tr></thead>
 <tbody>
 <tr><td>Twitch-Chat (<code>irc-ws.chat.twitch.tv</code>)</td><td>Chatbox, Top-Emotes, Diagnose</td><td>Der Kanalname, anonym</td><td>Chatnachrichten des Kanals</td></tr>
-<tr><td>APIs von 7TV, BetterTTV, FrankerFaceZ</td><td>Chatbox und Top-Emotes, je Anbieter abschaltbar</td><td>Die Twitch-ID des Kanals</td><td>Emote-Listen</td></tr>
-<tr><td>Emote- und Badge-Bilder (Twitch, 7TV, BetterTTV, FrankerFaceZ, Chatterino)</td><td>Sobald ein Bild angezeigt wird</td><td>Die Bildadresse, ohne Referrer</td><td>Das Bild</td></tr>
+<tr><td>APIs von 7TV, BetterTTV, FrankerFaceZ</td><td>Chatbox und Top-Emotes (je Anbieter abschaltbar), Diagnose (globale Emotes)</td><td>Die Twitch-ID des Kanals</td><td>Emote-Listen</td></tr>
+<tr><td>Emote-, Badge- und Profilbilder (Twitch, 7TV, BetterTTV, FrankerFaceZ, Chatterino)</td><td>Sobald ein Bild angezeigt wird</td><td>Die Bildadresse, ohne Referrer</td><td>Das Bild</td></tr>
 <tr><td>Listen der Drittanbieter-Badges (BetterTTV, FrankerFaceZ, Chatterino, 7TV)</td><td>Nur wenn eingeschaltet, standardmäßig aus</td><td>7TV: die Twitch-ID jedes Chatters</td><td>Badge-Listen</td></tr>
-<tr><td>Twitch-Login und -API (<code>id.twitch.tv</code>, <code>api.twitch.tv</code>, <code>eventsub.wss.twitch.tv</code>)</td><td>Nur mit Anmeldung</td><td>Dein Login-Token, deine Kanal-ID und die IDs der angezeigten Nutzer</td><td>Badges, Profilbilder, Cheermotes, Follower- und Abo-Zahlen, Ziele und Live-Ereignisse</td></tr>
-<tr><td>GitHub-Releases (<code>api.github.com</code>)</td><td>Höchstens einmal am Tag beim Öffnen der Einstellungsseite</td><td>Eine Anfrage ohne persönliche Daten</td><td>Die neueste Versionsnummer und ihr Link</td></tr>
+<tr><td>Twitch-Login und -API (<code>id.twitch.tv</code>, <code>api.twitch.tv</code>, <code>eventsub.wss.twitch.tv</code>)</td><td>Nur mit Anmeldung</td><td>Dein Login-Token, deine Kanal-ID, die IDs der angezeigten Nutzer und in der Testzeile eingetragene Twitch-Namen</td><td>Badges, Profilbilder, Cheermotes, Follower- und Abo-Zahlen, Ziele und Live-Ereignisse</td></tr>
+<tr><td>GitHub-Releases (<code>api.github.com</code>)</td><td>Höchstens einmal am Tag beim Öffnen der Einstellungsseite; unten auf der Einstellungsseite abschaltbar</td><td>Eine Anfrage ohne persönliche Daten</td><td>Die neueste Versionsnummer und ihr Link</td></tr>
 </tbody>
 </table></div>
-<p>Das Twitch-Token verlässt die Begleit-Anwendung nur in Richtung Twitch. Ohne Twitch-Login bleiben nur der anonyme Chat, die Emote-Anbieter und die Update-Prüfung.</p>
+<p>Das Twitch-Token verlässt die Companion-App nur in Richtung Twitch. Ohne Twitch-Login bleiben nur der anonyme Chat, die Emote-Anbieter, die Emote- und Badge-Bilder, die Drittanbieter-Badges, wenn eingeschaltet, und die Update-Prüfung, wenn nicht abgeschaltet.</p>
 <h3 id="lizenz">Lizenz</h3>
 <p><a href="https://github.com/TripleT3005/StreamXtras/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></p>
 <p>Release-Pakete, Installer und Linux-Pakete enthalten <code>THIRD-PARTY-LICENSES.txt</code> mit den Lizenzen aller Fremdkomponenten, die in der Companion-App stecken; die Overlays enthalten keinen fremden Code. Die CI schlägt fehl, wenn eine Abhängigkeit eine Lizenz verwendet, die nicht auf der Liste erlaubter Lizenzen in <a href="https://github.com/TripleT3005/TripleT3005/blob/main/scripts/third_party_licenses.py" target="_blank" rel="noopener noreferrer"><code>third_party_licenses.py</code></a> steht. Die Liste entsteht mit Python 3 (nur Standardbibliothek), z. B. mit <code>python third_party_licenses.py --manifest-path companion/Cargo.toml --rust-std --output THIRD-PARTY-LICENSES.txt</code> im Repository; der Windows-Installer braucht diese Datei.</p>

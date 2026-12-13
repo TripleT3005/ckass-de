@@ -130,7 +130,7 @@ Windows 11 hides every new tray icon behind the <code>^</code> overflow menu and
 </tbody>
 </table></div>
 <p>Example: <code>TrayReveal-1.1.0-windows-x64-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /ALLUSERS /TASKS=&quot;autostart&quot;</code></p>
-<p>Settings such as the mode or the language are stored per user and are not set by the installer. Uninstalling removes the program and the autostart entry but keeps the settings in <code>HKCU\Software\TrayReveal</code>.</p>
+<p>Settings such as the mode or the language are stored per user and are not set by the installer. Uninstalling closes TrayReveal if it runs from this installation, removes the program and the autostart entry but keeps the settings in <code>HKCU\Software\TrayReveal</code>. A portable copy that runs from another folder keeps running.</p>
 <h3 id="usage">Usage</h3>
 <p>Start <code>TrayReveal.exe</code>. On the first start it only remembers the icons that already exist and changes nothing. Right-click (or left-click) its tray icon for the menu:</p>
 <p><img src="../docs/menu.png" alt="The TrayReveal context menu" loading="lazy" decoding="async"></p>
@@ -141,7 +141,8 @@ Windows 11 hides every new tray icon behind the <code>^</code> overflow menu and
 <li><strong>Show all icons now / Hide all icons now</strong> – one-time actions; hiding is not available while all icons are always shown</li>
 <li><strong>Exceptions</strong> – lists the apps with their icons; apps marked with a red cross always stay hidden, clicking them again shows them again (except in Off mode)</li>
 <li><strong>Undo last change</strong> – reverts the last action from the menu (mode, show/hide all, exceptions) while TrayReveal is running</li>
-<li><strong>Check for updates</strong> – checks once a day whether a new version exists and announces it with a notification and the menu item <strong>Download version …</strong></li>
+<li><strong>Check for updates</strong> – checks once a day whether a new version exists and announces it with a notification</li>
+<li><strong>TrayReveal x.y.z</strong> – shows the running version and opens the release page; when a new version is known, it reads <strong>Update available: x.y.z</strong></li>
 <li><strong>Notify about new icons</strong>, <strong>Language</strong>, <strong>Start with Windows</strong>, <strong>Quit</strong></li>
 </ul>
 <p>The menu follows the light or dark mode of the taskbar.</p>
@@ -154,10 +155,10 @@ Windows 11 hides every new tray icon behind the <code>^</code> overflow menu and
 <p>The texts are plain text files named after the language code, e.g. <code>de.lang</code> or <code>pt-BR.lang</code>, with one <code>key = text</code> per line. To add a language, copy <a href="https://github.com/TripleT3005/TrayReveal/blob/main/lang/en.lang" target="_blank" rel="noopener noreferrer"><code>lang/en.lang</code></a>, translate the texts after the <code>=</code> and keep the keys and placeholders such as <code>{name}</code>. Missing texts are taken from the fallback language (<code>language.fallback</code>), otherwise from English.</p>
 <p>Language files are read from the <code>lang</code> folder next to the program and from <code>%APPDATA%\TrayReveal\lang</code>. The second folder needs no administrator rights and its texts take priority, so you can add a language or change single texts there.</p>
 <h4 id="updates">Updates</h4>
-<p>With <strong>Check for updates</strong> turned on, TrayReveal checks shortly after the start and then once a day whether a new version exists and announces it with a notification and the menu item <strong>Download version …</strong>. Updates are never downloaded or installed automatically, the menu only links to the release page.</p>
+<p>With <strong>Check for updates</strong> turned on, TrayReveal checks shortly after the start and then once a day whether a new version exists and announces it with a notification; the menu item with the version number then reads <strong>Update available: …</strong>. Updates are never downloaded or installed automatically, the menu only links to the release page.</p>
 <h3 id="how-it-works">How it works</h3>
 <p>Windows stores the visibility of each tray icon per user under <code>HKCU\Control Panel\NotifyIconSettings</code>, one subkey per icon. The value <code>IsPromoted</code> decides whether the icon is shown on the taskbar (<code>1</code>) or hidden in the overflow menu (<code>0</code>); for icons that were never shown, the value is missing.
-TrayReveal waits for changes to this key (no polling), sets or creates <code>IsPromoted</code> according to the chosen mode and leaves everything else untouched. It is the same value the Windows Settings toggle writes, so you can still change single icons there.</p>
+TrayReveal waits for changes to this key and, as a safety net, also checks it every 15 minutes and after the PC wakes from sleep or hibernation. It sets or creates <code>IsPromoted</code> according to the chosen mode; <strong>Undo last change</strong> restores the previous state, which can also mean removing the value again. Apart from that, it only removes the entries of programs that have been missing for three days (see <a href="#usage">Usage</a>) and leaves everything else untouched. It is the same value the Windows Settings toggle writes, so you can still change single icons there.</p>
 <p>The registry key is not documented by Microsoft and may change with future Windows updates. If its layout changes, TrayReveal does nothing instead of guessing.</p>
 <h3 id="privacy">Privacy</h3>
 <ul>
