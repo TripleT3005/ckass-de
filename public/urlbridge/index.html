@@ -109,11 +109,11 @@ Which protocols exist, which program each one starts and which values are allowe
 <li>Every start, cancellation and rejected link is written to the Windows event log</li>
 <li>Installation by PowerShell script, suitable for software distribution</li>
 <li>38 languages, following the Windows display language; further languages are plain text files</li>
-<li>No network access, no telemetry (see <a href="#privacy">Privacy</a>)</li>
+<li>No telemetry and no network access of its own; a network share is only contacted when its program is needed (see <a href="#privacy">Privacy</a>)</li>
 </ul>
 <h3 id="installation">Installation</h3>
 <p>Download <code>UrlBridge-&lt;version&gt;-windows-x64.zip</code> from <a href="https://github.com/TripleT3005/UrlBridge/releases" target="_blank" rel="noopener noreferrer">Releases</a> and extract it. Installation requires administrator rights; UrlBridge is always installed for all users.</p>
-<p>The program is not signed, so SmartScreen or your antivirus may warn. The ZIP has a <code>.sha256</code> file to verify the download, and the release notes link a VirusTotal scan. From the next version on, the ZIP also has a build provenance attestation showing that GitHub Actions built it from this repository; check it with <code>gh attestation verify FILE --repo TripleT3005/UrlBridge</code>. Changes are listed in the <a href="https://github.com/TripleT3005/UrlBridge/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">changelog</a>.</p>
+<p>The program is not signed, so SmartScreen or your antivirus may warn. The ZIP has a <code>.sha256</code> file to verify the download, and the release notes link a VirusTotal scan. Since version 1.1.0, the ZIP also has a build provenance attestation showing that GitHub Actions built it from this repository; check it with <code>gh attestation verify FILE --repo TripleT3005/UrlBridge</code>. Changes are listed in the <a href="https://github.com/TripleT3005/UrlBridge/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">changelog</a>.</p>
 <ol>
 <li>Write your configuration based on <code>UrlBridge.example.json</code> (see <a href="#configuration">Configuration</a>).</li>
 <li>Run the installer from an elevated Windows PowerShell:</li>
@@ -190,7 +190,7 @@ Which protocols exist, which program each one starts and which values are allowe
     }
   ]
 }</code></pre>
-<p><strong>If the configuration is invalid or unsafe, nothing starts</strong>, not even the protocols that are correct. Every call runs the same check as <code>--validate</code>.</p>
+<p><strong>If the configuration is invalid or unsafe, nothing starts</strong>, not even the protocols that are correct. Every link runs the same check as <code>--validate</code>, except that programs on network shares are only looked up for the protocol of the link (see <a href="#privacy">Privacy</a>).</p>
 <p>A target program that does not exist on a computer is not an error of the configuration: <code>--validate</code> only warns, the other protocols keep working, and a link to the missing program shows a message that it was not found.</p>
 <p>The parser is strict: duplicate keys, unknown fields, comments, trailing commas and missing required fields are errors.</p>
 <div class="table"><table>
@@ -246,7 +246,7 @@ Which protocols exist, which program each one starts and which values are allowe
 <li>UrlBridge loads its own libraries only from the Windows system folder.</li>
 </ul>
 <h4 id="permission-check">Permission check</h4>
-<p>On every call and during <code>--validate</code>, for the configuration, UrlBridge itself and local target programs; the program of the called protocol is checked again right before the confirmation.</p>
+<p>For every link and during <code>--validate</code>, for the configuration, UrlBridge itself and local target programs; the program of the called protocol is checked again right before the confirmation.</p>
 <ul>
 <li>Only SYSTEM, Administrators and TrustedInstaller may be able to modify the file (write, append, delete, change permissions or owner) and the folder that contains it (the same, plus creating files or subfolders, to prevent DLL planting).</li>
 <li>In every folder above that, up to the drive root, nobody else may delete or rename entries or change permissions or owner, so that no folder on the path can be swapped. Creating new folders there is tolerated, because Windows allows it on <code>C:\</code> by default.</li>
@@ -269,7 +269,13 @@ Which protocols exist, which program each one starts and which values are allowe
 </tbody>
 </table></div>
 <h3 id="privacy">Privacy</h3>
-<p>UrlBridge has no network access of its own. It sends and retrieves nothing and does not check for updates. Programs on network shares are read by Windows like any other file. The event log records the Windows user, the protocol, the values and the program of each call.</p>
+<p>UrlBridge has no network access of its own. It sends and retrieves nothing and does not check for updates. The event log records the Windows user, the protocol, the values and the program of each call.</p>
+<p>Network access only happens for programs on network shares (UNC paths such as <code>\\server\share\tool.exe</code>). To check that such a program exists and to start it, Windows connects to the file server by SMB, or by WebDAV over HTTP or HTTPS if the WebClient service handles the path (for example <code>\\server@SSL\…</code>), and signs in with the Windows account that runs UrlBridge. This happens</p>
+<ul>
+<li>for a link to that protocol, also with <code>--test</code>, only for its own program and only after the link has passed validation,</li>
+<li>with <code>--validate</code> for every share in the configuration, so also when <code>Install.ps1</code> checks the configuration.</li>
+</ul>
+<p>Links to other protocols, rejected links, <code>--help</code> and <code>--version</code> do not contact any share. If a file server cannot be reached, only links to its programs wait for Windows to give up.</p>
 <h3 id="license">License</h3>
 <p><a href="https://github.com/TripleT3005/UrlBridge/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></p>
 <p>Release packages include <code>THIRD-PARTY-LICENSES.txt</code> with the licenses of all third-party components built into UrlBridge. The CI fails if a dependency uses a license that is not on the allow list in <a href="https://github.com/TripleT3005/TripleT3005/blob/main/scripts/third_party_licenses.py" target="_blank" rel="noopener noreferrer"><code>third_party_licenses.py</code></a>.</p>
