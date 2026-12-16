@@ -4,20 +4,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Problemon for Zabbix · Problemon is a browser extension for Chrome and Edge that shows the current problems of your self-hosted Zabbix 8.0 in the toolbar.">
+<meta name="description" content="Problemon for Zabbix · Problemon is a browser extension for Chrome, Edge and Firefox that shows the current problems of your self-hosted Zabbix 8.0 in the toolbar.">
 <title>Problemon for Zabbix</title>
 <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ckass.de/problemon/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ckass.de">
 <meta property="og:title" content="Problemon for Zabbix">
-<meta property="og:description" content="Problemon for Zabbix · Problemon is a browser extension for Chrome and Edge that shows the current problems of your self-hosted Zabbix 8.0 in the toolbar.">
+<meta property="og:description" content="Problemon for Zabbix · Problemon is a browser extension for Chrome, Edge and Firefox that shows the current problems of your self-hosted Zabbix 8.0 in the toolbar.">
 <meta property="og:url" content="https://ckass.de/problemon/en/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://ckass.de/problemon/assets/icons/icon-256.png">
 <meta property="og:image:width" content="256">
 <meta property="og:image:height" content="256">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Problemon for Zabbix","description":"Problemon is a browser extension for Chrome and Edge that shows the current problems of your self-hosted Zabbix 8.0 in the toolbar.","url":"https://ckass.de/problemon/en/","inLanguage":"en","author":{"@type":"Person","@id":"https://ckass.de/#author","name":"Christoph Kaß","alternateName":["TripleT3005","ckass"],"jobTitle":"IT-Systemadministrator","url":"https://ckass.de/","sameAs":["https://github.com/TripleT3005","https://www.twitch.tv/TripleT3005"]},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"downloadUrl":"https://github.com/TripleT3005/Problemon/releases/latest","image":"https://ckass.de/problemon/assets/icons/icon-256.png","sameAs":"https://github.com/TripleT3005/Problemon"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ckass","item":"https://ckass.de/en/"},{"@type":"ListItem","position":2,"name":"Problemon for Zabbix","item":"https://ckass.de/problemon/en/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Problemon for Zabbix","description":"Problemon is a browser extension for Chrome, Edge and Firefox that shows the current problems of your self-hosted Zabbix 8.0 in the toolbar.","url":"https://ckass.de/problemon/en/","inLanguage":"en","author":{"@type":"Person","@id":"https://ckass.de/#author","name":"Christoph Kaß","alternateName":["TripleT3005","ckass"],"jobTitle":"IT-Systemadministrator","url":"https://ckass.de/","sameAs":["https://github.com/TripleT3005","https://www.twitch.tv/TripleT3005"]},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"downloadUrl":"https://github.com/TripleT3005/Problemon/releases/latest","image":"https://ckass.de/problemon/assets/icons/icon-256.png","sameAs":"https://github.com/TripleT3005/Problemon"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ckass","item":"https://ckass.de/en/"},{"@type":"ListItem","position":2,"name":"Problemon for Zabbix","item":"https://ckass.de/problemon/en/"}]}]}</script>
 <link rel="alternate" hreflang="en" href="https://ckass.de/problemon/en/">
 <link rel="alternate" hreflang="de" href="https://ckass.de/problemon/de/">
 <link rel="alternate" hreflang="x-default" href="https://ckass.de/problemon/">
@@ -87,7 +87,7 @@ dialog.zoom img{display:block;max-width:96vw;max-height:96vh;width:auto;height:a
   </header>
 
 <section id="english">
-<p>Problemon is a browser extension for Chrome and Edge that shows the current problems of your self-hosted <a href="https://www.zabbix.com" target="_blank" rel="noopener noreferrer">Zabbix</a> 8.0 in the toolbar. The icon shows the number of problems in the colour of the most severe one, the popup lists them like the problem view of Zabbix, and new problems can show a desktop notification.</p>
+<p>Problemon is a browser extension for Chrome, Edge and Firefox that shows the current problems of your self-hosted <a href="https://www.zabbix.com" target="_blank" rel="noopener noreferrer">Zabbix</a> 8.0 in the toolbar. The icon shows the number of problems in the colour of the most severe one, the popup lists them like the problem view of Zabbix, and new problems can show a desktop notification.</p>
 <div class="links">
   <a href="https://github.com/TripleT3005/Problemon/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
   <a href="https://github.com/TripleT3005/Problemon/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
@@ -109,17 +109,19 @@ dialog.zoom img{display:block;max-width:96vw;max-height:96vh;width:auto;height:a
 <li>Number of problems on the icon, in the colour of the most severe problem; <code>?</code> until Problemon is set up and <code>!</code> if Zabbix cannot be reached</li>
 <li>Popup with tiles per severity (click to filter), a search and the problems with time, host, operational data, duration and acknowledgement status</li>
 <li>Links to the event, to the problems of a host and to the problem view in Zabbix</li>
+<li>Acknowledge problems from the popup, with an optional message</li>
 <li>The same problems as the problem view of Zabbix 8.0: without problems of disabled hosts and triggers, without problems hidden by dependencies and, if you want, without suppressed problems and symptoms</li>
-<li>Filters for severities, acknowledgement status and host groups, including nested groups</li>
-<li>Desktop notifications for new problems from a chosen severity</li>
+<li>Filters for severities, acknowledgement status and host groups, including nested groups, and wildcard filters for hosts, problems and tags</li>
+<li>For new problems from a chosen severity, as you choose: desktop notifications, a sound and the popup opening by itself</li>
 <li>Severity names and colours from your Zabbix, light and dark mode in the colours of the Zabbix themes, English and German</li>
 </ul>
 <h3 id="installation">Installation</h3>
 <ul>
 <li><strong>Chrome:</strong> Chrome Web Store (coming soon)</li>
 <li><strong>Edge:</strong> Edge Add-ons (coming soon)</li>
+<li><strong>Firefox:</strong> Firefox Add-ons (coming soon)</li>
 </ul>
-<p>Requires Chrome or Edge 123 or later.</p>
+<p>Requires Chrome or Edge 123 or later, or Firefox 140 or later.</p>
 <p>Manual install from ZIP:</p>
 <ol>
 <li>Download the latest ZIP from <a href="https://github.com/TripleT3005/Problemon/releases" target="_blank" rel="noopener noreferrer">Releases</a> and extract it to a folder that stays in place, because the browser loads the extension from there</li>
@@ -127,9 +129,10 @@ dialog.zoom img{display:block;max-width:96vw;max-height:96vh;width:auto;height:a
 <li>Enable &quot;Developer mode&quot;</li>
 <li>Click &quot;Load unpacked&quot; and select the extracted folder</li>
 </ol>
+<p>Firefox only keeps extensions that Mozilla has signed, so it gets Problemon from Firefox Add-ons. To try the ZIP, <code>about:debugging</code> → <em>This Firefox</em> → <em>Load Temporary Add-on</em> loads it until Firefox is closed. For computers without internet access, download the signed file (<code>.xpi</code>) from the version list of Problemon on Firefox Add-ons and install it in <code>about:addons</code> with the gear menu → <em>Install Add-on From File</em>; such an installation does not update itself.</p>
 <p>Versions 0.x are published as pre-releases. Changes are listed in the <a href="https://github.com/TripleT3005/Problemon/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">changelog</a>.</p>
 <h3 id="usage">Usage</h3>
-<p>After the installation the settings open. Enter the address you open Zabbix with, for example <code>https://zabbix.example.com</code> or <code>http://zabbix.example.com:8080/zabbix</code>, and an API token. You create the token in Zabbix under <em>User settings → API tokens</em>; the user of the token needs read access to the hosts whose problems you want to see. When you click <em>Save and connect</em>, the browser asks for access to the address of your Zabbix server. Problemon only works with this permission.</p>
+<p>After the installation the settings open. Enter the address you open Zabbix with, for example <code>https://zabbix.example.com</code> or <code>http://zabbix.example.com:8080/zabbix</code>, and an API token. You create the token in Zabbix under <em>User settings → API tokens</em>; the user of the token needs read access to the hosts whose problems you want to see, and to acknowledge problems in the popup a role that allows <em>Acknowledge problems</em> and, for a message, <em>Add problem comments</em>. When you click <em>Save and connect</em>, the browser asks for access to the address of your Zabbix server. Problemon only works with this permission.</p>
 <p>The settings are saved automatically:</p>
 <div class="table"><table>
 <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
@@ -139,31 +142,39 @@ dialog.zoom img{display:block;max-width:96vw;max-height:96vh;width:auto;height:a
 <tr><td>Show suppressed problems</td><td>Also problems of hosts in maintenance</td></tr>
 <tr><td>Show symptoms</td><td>Also problems that Zabbix marked as symptoms of a cause</td></tr>
 <tr><td>Host groups</td><td><em>Show</em> limits the problems to the marked groups, <em>Hide</em> always leaves groups out; nested groups follow their parent group, as in Zabbix</td></tr>
+<tr><td>Hosts, problems and tags</td><td>One pattern per line, <code>*</code> for any text, upper and lower case do not matter; hosts by their visible name, tags as <code>name</code> or <code>name:value</code>. <em>Show only</em> needs a match in each filled field, <em>Hide</em> leaves out matching problems. The filters also apply to the number on the icon and to the notifications</td></tr>
 <tr><td>Check every</td><td>30 seconds to 15 minutes</td></tr>
 <tr><td>Number on the icon</td><td>All or only unacknowledged problems, from a chosen severity (default: all)</td></tr>
-<tr><td>Desktop notification</td><td>Off until you switch it on; the browser then asks for permission. For new problems from the chosen severity, a click opens the event in Zabbix. <em>Send test notification</em> shows whether your system displays them</td></tr>
+<tr><td>New problems: from severity</td><td>Which problems count for the notification, the popup and the sound; a problem is new if it was not there at the last check, and a change of the filters starts anew</td></tr>
+<tr><td>Desktop notification</td><td>Off until you switch it on; the browser then asks for permission. A click opens the event in Zabbix. <em>Send test notification</em> shows whether your system displays them</td></tr>
+<tr><td>Open the popup</td><td>Off (default), with only the new problems (<em>Show all</em> shows the rest) or with all problems and the new ones highlighted; needs Chrome or Edge 127 or later, or Firefox 149 or later</td></tr>
+<tr><td>Play a sound</td><td>Off (default), one of five built-in sounds or an own MP3 file of up to 1 MB, which stays in your browser profile; without a file the ding-dong plays. <em>Play</em> plays the chosen sound</td></tr>
+<tr><td>Severity tiles in the popup</td><td>Large (default), slim with only the numbers, or off; a click on a tile shows only its problems</td></tr>
+<tr><td>Let new problems blink</td><td>On by default: new problems blink in the popup for as long as Zabbix lets them blink (<em>Administration → General → Trigger displaying options</em>, 2 minutes by default); if the system reduces motion, they are bold instead</td></tr>
 <tr><td>Theme and language</td><td>Automatic follows the browser</td></tr>
 </tbody>
 </table></div>
-<p>The operating system can still hold notifications back, for example with Do not disturb or with its notification settings for Chrome or Edge, in companies also through a policy. Problemon cannot detect this; the test notification shows whether they get through. If a policy blocks the permission itself, Problemon works without notifications.</p>
-<p>Click the icon to open the popup. A click on a severity tile shows only the problems of this severity, a click on a problem opens the event, a click on a host its problems in Zabbix.</p>
+<p>The operating system can still hold notifications back, for example with Do not disturb or with its notification settings for the browser, in companies also through a policy. Problemon cannot detect this; the test notification shows whether they get through. If a policy blocks the permission itself, Problemon works without notifications.</p>
+<p>Click the icon to open the popup. A click on a severity tile shows only the problems of this severity, a click on a problem opens the event, a click on a host its problems in Zabbix. A click on <em>No</em> in the <em>Ack</em> column acknowledges the problem in Zabbix, optionally with a message.</p>
 <h3 id="how-it-works">How it works</h3>
-<p>Problemon is a Manifest V3 extension without libraries. A service worker asks the <a href="https://www.zabbix.com/documentation/8.0/en/manual/api" target="_blank" rel="noopener noreferrer">Zabbix API</a> at the chosen interval with the same parameters the problem view of Zabbix 8.0 uses (<code>problem.get</code> and <code>trigger.get</code>), keeps the result for the popup and updates the icon. The popup and the settings page only read this result; the popup asks for a new check when it opens.</p>
+<p>Problemon is a Manifest V3 extension without libraries. A background script (in Chrome and Edge a service worker) asks the <a href="https://www.zabbix.com/documentation/8.0/en/manual/api" target="_blank" rel="noopener noreferrer">Zabbix API</a> at the chosen interval with the same parameters the problem view of Zabbix 8.0 uses (<code>problem.get</code> and <code>trigger.get</code>), keeps the result for the popup and updates the icon. The popup and the settings page only read this result; the popup asks for a new check when it opens. When you acknowledge a problem, the popup hands it to the background script, which sends it to Zabbix (<code>event.acknowledge</code>) and checks again. The built-in sounds are made in code with the Web Audio API and played as a WAV file, so that Problemon ships no sound files; Chrome and Edge play them in an offscreen document, because their service worker has no audio, Firefox in its background page.</p>
 <p>The texts are in <a href="https://github.com/TripleT3005/Problemon/tree/main/extension/lang" target="_blank" rel="noopener noreferrer"><code>extension/lang</code></a> as <code>key = text</code> files, so that anyone can translate them; see <a href="https://github.com/TripleT3005/Problemon/blob/main/LANGUAGES.md" target="_blank" rel="noopener noreferrer">LANGUAGES.md</a>.</p>
 <h3 id="privacy">Privacy</h3>
 <p>Problemon only connects to the Zabbix server you enter, and only after you have allowed the browser to access its address. It sends JSON-RPC requests to <code>api_jsonrpc.php</code> with your API token in the <code>Authorization</code> header and without cookies:</p>
 <ul>
 <li><code>apiinfo.version</code> when you connect, to show the version</li>
-<li><code>settings.get</code> for the names and colours of the severities</li>
+<li><code>settings.get</code> for the names and colours of the severities and the blink period</li>
 <li><code>hostgroup.get</code> for the list of host groups and the group filter, <code>host.get</code> if you hide host groups</li>
-<li><code>problem.get</code> and <code>trigger.get</code> for the problems</li>
+<li><code>problem.get</code> and <code>trigger.get</code> for the problems, with their tags if you filter by tags; the filters for hosts, problems and tags work in the browser and are not sent</li>
+<li><code>event.acknowledge</code> only when you acknowledge a problem in the popup, with the message you write</li>
 </ul>
 <p>With an <code>https</code> address the requests are encrypted; with <code>http</code> the token travels through the network in plain text, which the settings point out below the address, so use <code>http</code> only in a network you trust. Problemon does not follow redirects, so that the token only goes to the address you entered.</p>
-<p>The address, the token and the settings are stored in the local storage of the extension in your browser profile and are not synced. The problems are kept in the session storage of the browser until it is closed. There are no other network accesses, no telemetry and no update check; updates come through the browser's extension store.</p>
-<p>Permissions: <code>storage</code> for the settings and the last result, <code>alarms</code> for the regular check, <code>notifications</code> for the desktop notifications, requested only when you switch them on, and access to the address of your Zabbix server, which the browser asks for when you connect.</p>
+<p>The address, the token, the settings and an own sound file are stored in the local storage of the extension in your browser profile and are not synced. The problems are kept in the session storage of the browser until it is closed. There are no other network accesses, no telemetry and no update check; updates come through the browser's extension store.</p>
+<p>Permissions: <code>storage</code> for the settings and the last result, <code>alarms</code> for the regular check, <code>notifications</code> for the desktop notifications, requested only when you switch them on, <code>offscreen</code> in Chrome and Edge for the hidden page that plays the sound, and access to the address of your Zabbix server, which the browser asks for when you connect.</p>
+<p>When you install Problemon, Firefox shows that it transmits authentication information and personal communications: these are the API token and the optional message you write when you acknowledge a problem, and both only go to the Zabbix server you enter.</p>
 <h3 id="license">License</h3>
 <p><a href="https://github.com/TripleT3005/Problemon/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></p>
-<p>The extension contains no third-party code; TypeScript (build), Biome (formatting and lint) and Playwright (end-to-end tests) are only used during development, and no package from <code>node_modules</code> is shipped.</p>
+<p>The extension contains no third-party code; TypeScript (build), Biome (formatting and lint), Playwright and Selenium WebDriver (end-to-end tests) are only used during development, and no package from <code>node_modules</code> is shipped.</p>
 <p>Zabbix is a registered trademark of Zabbix LLC. Problemon is not affiliated with or endorsed by Zabbix LLC.</p>
 </section>
 
